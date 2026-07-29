@@ -1,0 +1,171 @@
+/* FLOW WEB — mobile-first responsive fixes.
+   New file, loaded on every page, so the existing "charte" stylesheets
+   (style_general.css, style_distrib_prod.css, page_films.css,
+   style_accueil.css) stay untouched and desktop rendering at >=768px
+   is unaffected unless explicitly noted below. */
+
+/* ---------- utility ---------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- item 2: fluid poster images on distribution/production listings ----------
+   Applies at every width on purpose (not just mobile): the hardcoded
+   width="220px" attribute made these images overlap the synopsis text
+   whenever the .affiche column is narrower than 220px, which already
+   happened on many desktop sizes too. Capping at 220px preserves the
+   original size wherever the column is wide enough to fit it. */
+.film .affiche img {
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+/* ---------- item 1: header 3-column nav -> hamburger on mobile ---------- */
+.flow-nav-toggle {
+  display: none;
+}
+.flow-mobile-nav {
+  display: none;
+}
+
+@media (max-width: 767.98px) {
+  .hautdepage {
+    position: relative;
+  }
+  .hautdepage .hdp[id="1"],
+  .hautdepage .hdp[id="3"] {
+    display: none;
+  }
+  .hautdepage .hdp[id="2"] {
+    width: 100%;
+  }
+
+  .flow-nav-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 20;
+  }
+  .flow-nav-toggle span {
+    display: block;
+    width: 24px;
+    height: 3px;
+    background-color: #063084;
+    border-radius: 2px;
+  }
+
+  .flow-mobile-nav {
+    width: 100%;
+    background-color: #ffffff;
+  }
+  .flow-mobile-nav.open {
+    display: flex;
+    flex-direction: column;
+  }
+  .flow-mobile-nav a {
+    display: block;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 12px 20px;
+    font-family: "Homemade Apple", cursive;
+    font-size: 25px;
+    text-align: center;
+    color: #063084;
+    text-decoration: none;
+    border-top: 1px solid rgba(6, 48, 132, 0.15);
+  }
+  .flow-mobile-nav a:hover,
+  .flow-mobile-nav a:active {
+    color: #7196B0;
+  }
+}
+
+/* ---------- item 3: home carousel — stable slide height on mobile ---------- */
+@media (max-width: 767.98px) {
+  #myCarousel .item > [class^="image_numero_"] {
+    height: 65vw;
+    min-height: 200px;
+    max-height: 320px;
+    padding: 0;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #myCarousel .titre_carousel {
+    padding: 0 10%;
+    margin: 0;
+  }
+}
+
+/* ---------- item 4: film detail page — single column below 768px ---------- */
+@media (max-width: 767.98px) {
+  .block {
+    flex-direction: column;
+  }
+  /* scoped to .block .affiche: .affiche alone is also used (with a
+     different meaning, width:20%) by the distribution/production
+     listing pages and must not be touched here */
+  .block .affiche {
+    width: 100%;
+  }
+  .synopsis {
+    width: 100%;
+  }
+  .synopsis p {
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  #screening,
+  #dl_technique {
+    float: none;
+    width: 100%;
+    margin-left: 0;
+    text-align: center;
+  }
+}
+
+/* ---------- item 5: distribution pagination — 44x44px minimum touch target ---------- */
+@media (max-width: 767.98px) {
+  .navigation {
+    clear: both;
+    width: auto;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+  }
+  .b_nv {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    box-sizing: border-box;
+  }
+}
