@@ -146,4 +146,79 @@ h5{
     width: 10%;
 }
 
+/* ---------- WHERE TO WATCH ---------- */
+.ou_voir{
+    margin-top: 5%;
+}
+
+.ou_voir h5{
+    font-family: "Homemade Apple", cursive;
+    color: #063084;
+}
+
+.ou_voir_logos{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+}
+
+.ou_voir_logo img{
+    height: 40px;
+    width: auto;
+    display: block;
+}
+
+.ou_voir_logo:hover img{
+    opacity: 0.6;
+}
+
+/* ---------- INFOS / AWARDS / CREW (two columns below the synopsis block) ---------- */
+.details{
+    display: flex;
+    padding: 3% 12.5%;
+}
+
+.details-col{
+    width: 50%;
+    color: #063084;
+}
+
+.details-col h5{
+    font-family: "Homemade Apple", cursive;
+    color: #063084;
+    font-size: 28px;
+    margin-bottom: 5%;
+}
+
+.details-col p{
+    margin: 0 0 0.75em;
+}
+
+.details-col p strong{
+    font-family: "Homemade Apple", cursive;
+    font-weight: normal;
+}
+
+/* ---------- PHOTOS CAROUSEL ---------- */
+.photos_carousel{
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 3% 12.5%;
+}
+
+.photos_carousel_item{
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+}
+
+.photos_carousel_item img{
+    height: 260px;
+    width: auto;
+    display: block;
+    border-radius: 4px;
+}
+
 
