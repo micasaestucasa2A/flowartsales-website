@@ -61,34 +61,22 @@ body{
     font-size: 14px;
 }
 
-/* Video teaser placeholder -- swap .flow-video-teaser's contents for a
-   real <video> (see the HTML comment next to it in page_accueil.html)
-   once a file/link is provided; the box's size won't need to change. */
+/* Home page hero video (teaser.mp4). Box kept from the earlier
+   placeholder (same max-width/aspect-ratio/margin), just without the
+   padding/centered-text styling that was only needed for the placeholder
+   message -- the <video> now fills the box edge to edge. */
 .flow-video-teaser{
     max-width: 900px;
     margin: 20px auto;
     aspect-ratio: 16 / 9;
     background-color: #063084;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    color: #ffffff;
-    padding: 5%;
     box-sizing: border-box;
 }
 
-.flow-video-teaser p{
-    font-family: 'Inclusive Sans', sans-serif;
-    font-size: 14px;
-    margin: 0;
-}
-
-.flow-video-teaser p span{
+.flow-video-teaser video{
     display: block;
-    margin-top: 8px;
-    opacity: 0.8;
-    font-size: 12px;
+    width: 100%;
+    height: 100%;
 }
 
 @media (max-width: 767.98px){

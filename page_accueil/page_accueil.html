@@ -30,10 +30,14 @@
           <!-- header (includes the search icon/panel, every page) -->
           <script src="../partials/header.js" data-variant="nav"></script>
 
-    <!-- placeholder: once a video file/link is ready, replace this div's
-         contents with e.g. <video controls poster="...jpg"><source src="....mp4" type="video/mp4"></video> -->
+    <!-- TEASER_FLOW_2026.mp4 from the client, compressed from the 232MB/
+         18.5Mbps original (unusable for the web) to ~22.7MB H.264 CRF 23,
+         faststart, same 1920x1080/1:45 -- see teaser.mp4. Not autoplaying
+         (it has its own sound design) -- controls + poster frame instead. -->
     <div class="flow-video-teaser">
-      <p>Video teaser placeholder<span>Replace this block with a real &lt;video&gt; embed once a file is ready</span></p>
+      <video controls poster="teaser_poster.jpg" preload="metadata" playsinline>
+        <source src="teaser.mp4" type="video/mp4">
+      </video>
     </div>
 
     <!--
