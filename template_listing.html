@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>FLØW - {{ page_title }}</title>
+
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+
+        <link rel="stylesheet" href="../style_general.css" type="text/css">
+        <link rel="stylesheet" href="../style_distrib_prod.css">
+
+         <!-- /*fonts*/ -->
+         <link rel="preconnect" href="https://fonts.googleapis.com">
+         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+         <link href="https://fonts.googleapis.com/css2?family=Inclusive+Sans&display=swap" rel="stylesheet">
+{% if page_type == "distribution" %}
+         <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+{% else %}
+         <link href="https://fonts.googleapis.com/css2?family=Inclusive+Sans&family=Red+Rose:wght@300;400;700&display=swap" rel="stylesheet">
+{% endif %}
+         <link href="https://fonts.googleapis.com/css2?family=Homemade+Apple&display=swap" rel="stylesheet">
+
+         <link rel="stylesheet" href="../partials/responsive.css">
+</head>
+
+    <body>
+
+        <!-- header -->
+        <script src="../partials/header.js" data-variant="{{ header_variant }}"></script>
+
+        <div class="image_illustration" id="{{ hero_id }}">
+            <h1></h1>
+        </div>
+
+        <br>
+        <br>
+        <h1 class="titre_page">{{ page_title }}</h1>
+
+        <div class="presentation_distrib_prod">
+            <br>
+            <h3>
+                {{ intro_text }} </h3>
+                <div class="buffer"></div>
+{% if show_contact_link %}
+                <p><a href="../page_infos/page_infos.html">contact us</a></p>
+{% endif %}
+        </div>
+        <br>
+{% if pagination %}
+
+        <div class="navigation" id="distrib">
+{% for p in pagination %}
+{% if p.current %}
+            <a class="b_nv" id="current">{{ p.num }}</a>
+{% else %}
+            <a class="b_nv" href="{{ p.href }}">{{ p.num }}</a>
+{% endif %}
+{% endfor %}
+        </div>
+{% endif %}
+
+        <br>
+        <br>
+        <br>
+{% if films %}
+
+        <div class="film-grid">
+{% for film in films %}
+            <a class="film-card" href="{{ film.link }}"{% if film.external %} target="_blank" rel="noopener"{% endif %}>
+                <h4 class="film-card-title">{{ film.titre }}</h4>
+                <p class="film-card-director">by {{ film.director_display }}</p>
+                <img class="film-card-poster" src="../{{ film.poster_image }}" alt="{{ film.titre }} poster">
+            </a>
+{% endfor %}
+        </div>
+{% endif %}
+
+        <br>
+        <br>
+{% if pagination %}
+        <div class="navigation" id="distrib">
+{% for p in pagination %}
+{% if p.current %}
+            <a class="b_nv" id="current">{{ p.num }}</a>
+{% else %}
+            <a class="b_nv" href="{{ p.href }}">{{ p.num }}</a>
+{% endif %}
+{% endfor %}
+        </div>
+
+        <br>
+{% endif %}
+        <script src="../partials/footer.js"></script>
+
+
+    </body>
+
+</html>

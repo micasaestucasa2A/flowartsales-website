@@ -47,33 +47,6 @@
   }
 }
 
-/* ---------- item 2: fluid poster images on distribution/production listings ----------
-   Applies at every width on purpose (not just mobile): the hardcoded
-   width="220px" attribute made these images overlap the synopsis text
-   whenever the .affiche column is narrower than 220px, which already
-   happened on many desktop sizes too. Capping at 220px preserves the
-   original size wherever the column is wide enough to fit it. */
-.film .affiche img {
-  width: 100%;
-  max-width: 220px;
-  height: auto;
-  display: block;
-  margin: 0 auto;
-}
-
-/* ---------- found during mobile testing: .texte_film decorative card ----------
-   border-radius:15% (in style_distrib_prod.css) resolves its vertical
-   radius against the box's own HEIGHT. .texte_film's height depends on
-   how long the title/synopsis is, so a long entry made the vertical
-   corner radius large enough to crop into the text near the top/bottom
-   corners (readable as blue-on-blue). Splitting the radius keeps the
-   horizontal curve (stable, width-based) while pinning the vertical
-   curve to a small fixed value that can never grow with content length,
-   at every width, regardless of how short or long a film's text is. */
-.texte_film {
-  border-radius: 15% / 20px;
-}
-
 /* ---------- item 1: header 3-column nav -> hamburger on mobile ---------- */
 .flow-nav-toggle {
   display: none;

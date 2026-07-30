@@ -52,11 +52,6 @@ body{
     background-color: white;
 }
 
-.image_numero_1{
-    background-image: url(../images/supernova/supernova_still.jpg);
-    background-size: cover;
-}
-
 .titre_carousel{
     padding: 15%;
     text-align: center;

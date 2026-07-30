@@ -52,7 +52,7 @@ h3{
 /*INFOS ACCUEIL*/
 .titre_page, h3{
     font-family: "Homemade Apple", cursive;
-    text-align: center; 
+    text-align: center;
 }
 
 /*NAVIGATION*/
@@ -78,46 +78,75 @@ h3{
     color: #063084;
 }
 
-/*FILMS*/
-.film{
-    float:left;
-    color: #063084;
-    padding-bottom: 2.5%;
-    padding-left: 15%;
+/*FILMS GRID (distribution/production listings)*/
+/* Replaces the old one-film-per-row layout (poster + synopsis card):
+   each card now shows just the title and director above the poster,
+   linking through to the film's own page for the synopsis/details.
+   Mobile-first, 1 column by default, 2 from 768px (same breakpoint as
+   the rest of the site), 4 from 1024px (desktop, per client request).
+
+   minmax(0, 1fr), not plain 1fr: grid tracks/items default to
+   min-width:auto, which lets a track grow to fit its content's
+   intrinsic size instead of the fraction it was assigned -- harmless on
+   most images, but the site's poster files range up to 4000px+ wide, and
+   a couple of engines size the column (and the "width:100%" image inside
+   it) off that native size instead of the track, blowing the whole grid
+   out to native image width. minmax(0, ...) overrides that default so
+   the column can never grow past its fr-share regardless of what image
+   is dropped into it. min-width:0 on .film-card is the same fix applied
+   to the grid item itself, belt-and-braces. */
+.film-grid{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 5%;
 }
 
-.affiche{
-    position: relative;
-    text-align: center;
-    float: left;
-    width: 20%;
-    color: #063084;
-    text-decoration: none;
+@media (min-width: 768px){
+    .film-grid{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
-.texte_film{
-    float: left;
-    width: 50%;
-    background-color: white;
-    border-radius: 15%;
-    padding: 1.5%;
+@media (min-width: 1024px){
+    .film-grid{
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
 }
 
-.texte_affiche {
-    position: absolute;
-    top: 50%;
-    left: 45%;
-    display: none;
-    color: white;
-    text-decoration: none;
-}
-
-.affiche:hover .texte_affiche {
+.film-card{
     display: block;
+    min-width: 0;
+    text-align: center;
+    color: #063084;
+    text-decoration: none;
 }
 
-.affiche:hover img{
-    opacity: 50%;
+.film-card-title{
+    font-family: "Homemade Apple", cursive;
+    font-size: 22px;
+    margin: 0 0 2px;
+}
+
+.film-card-director{
+    font-size: 14px;
+    margin: 0 0 10px;
+    color: #063084;
+}
+
+.film-card-poster{
+    width: 100%;
+    max-width: 220px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    transition: opacity 0.2s;
+}
+
+.film-card:hover .film-card-poster{
+    opacity: 0.8;
 }
 
 .presentation_distrib_prod p{
