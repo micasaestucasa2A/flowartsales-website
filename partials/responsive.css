@@ -119,22 +119,141 @@
   }
 }
 
-/* ---------- item 3: home carousel — stable slide height on mobile ---------- */
-@media (max-width: 767.98px) {
-  #myCarousel .item > [class^="image_numero_"] {
-    height: 65vw;
-    min-height: 200px;
-    max-height: 320px;
-    padding: 0;
-    box-sizing: border-box;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  #myCarousel .titre_carousel {
-    padding: 0 10%;
-    margin: 0;
-  }
+/* ---------- Distribution/Production dropdowns ("nav" header variant) ----------
+   Used on the home page and on the 4 destination pages (catalogue,
+   line up, shorts, in development) -- shared here rather than in any one
+   page's own stylesheet since it's no longer home-page-only. Desktop:
+   CSS :hover shows the menu; header.js also toggles an "open" class on
+   click, so it works with hover OR click, and closes on outside click.
+   The .hdp[id="1"]/[id="3"] mobile hide-rule above already hides these
+   desktop dropdown buttons below 768px along with the plain-link
+   variants -- the hamburger panel's accordion version (further below)
+   is what's used there instead. */
+.hdp-dropdown {
+  position: relative;
+}
+
+.flow-dropdown-toggle {
+  background: none;
+  border: none;
+  font-family: "Homemade Apple", cursive;
+  font-size: inherit;
+  color: #063084;
+  cursor: pointer;
+  padding: 0;
+}
+
+.flow-dropdown-toggle:hover {
+  color: #7196B0;
+}
+
+.flow-dropdown-toggle::after {
+  content: ' \25BE';
+  font-size: 0.6em;
+}
+
+.flow-dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-radius: 6px;
+  padding: 8px 0;
+  min-width: 180px;
+  z-index: 30;
+}
+
+.hdp-dropdown:hover .flow-dropdown-menu,
+.hdp-dropdown.open .flow-dropdown-menu {
+  display: block;
+}
+
+.flow-dropdown-menu a {
+  display: block;
+  padding: 8px 20px;
+  font-size: 18px;
+  font-family: "Homemade Apple", cursive;
+  color: #063084;
+  text-align: center;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.flow-dropdown-menu a:hover {
+  color: #7196B0;
+}
+
+/* Highlights whichever category (Distribution/Production) the current
+   page belongs to -- data-active="distribution"/"production" on the
+   header.js include, same yellow already used for the pagination
+   #current button elsewhere on the site. */
+.hdp-active > .flow-dropdown-toggle {
+  background-color: #F9E701;
+  color: #063084;
+  padding: 4px 14px;
+  border-radius: 4px;
+}
+
+.hdp-active > .flow-dropdown-toggle:hover {
+  color: #063084;
+}
+
+/* Mobile accordion version, inside the hamburger panel (.flow-mobile-nav
+   is already display:none until opened / mobile-only, no separate media
+   query needed here). */
+.flow-mobile-dropdown-toggle {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 12px 20px;
+  background: none;
+  border: none;
+  border-top: 1px solid rgba(6, 48, 132, 0.15);
+  font-family: "Homemade Apple", cursive;
+  font-size: 25px;
+  text-align: center;
+  color: #063084;
+  cursor: pointer;
+}
+
+.flow-mobile-dropdown-toggle::after {
+  content: ' \25BE';
+  font-size: 0.6em;
+}
+
+.flow-mobile-dropdown-toggle.hdp-active {
+  background-color: #F9E701;
+  color: #063084;
+}
+
+.flow-mobile-dropdown-panel {
+  display: none;
+  background-color: rgba(6, 48, 132, 0.05);
+}
+
+.flow-mobile-dropdown-panel.open {
+  display: block;
+}
+
+.flow-mobile-dropdown-panel a {
+  display: block;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 10px 20px;
+  font-family: "Homemade Apple", cursive;
+  font-size: 20px;
+  text-align: center;
+  color: #063084;
+  text-decoration: none;
+  border-top: 1px solid rgba(6, 48, 132, 0.08);
+}
+
+.flow-mobile-dropdown-panel a:hover {
+  color: #7196B0;
 }
 
 /* ---------- item 4: film detail page — single column below 768px ---------- */

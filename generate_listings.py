@@ -69,8 +69,8 @@ def main():
         ]
         html = template.render(
             page_type="distribution",
-            page_title="Distribution",
-            header_variant="distrib",
+            page_title="Catalogue",
+            active_side="distribution",
             hero_id="distribution",
             intro_text="here are all movies distributed by Flow",
             show_contact_link=False,
@@ -83,8 +83,8 @@ def main():
 
     html = template.render(
         page_type="production",
-        page_title="Production",
-        header_variant="prod",
+        page_title="Shorts",
+        active_side="production",
         hero_id="production",
         intro_text="here are all movies produced by Flow",
         show_contact_link=True,

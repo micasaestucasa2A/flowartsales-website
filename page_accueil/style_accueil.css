@@ -1,6 +1,16 @@
 /*BODY*/
 /*url palette https://coolors.co/063084-ffffff-f9e701-d2cecb-7196b0 */
+/* Restores the site's decorative background (same untouched live
+   mechanism used everywhere else -- style_distrib_prod.css's body rule),
+   lost when the home page moved from a black theme to the current white
+   one and body{background-color:white} replaced it outright instead of
+   adding to it. The page is short now (video teaser + footer, no more
+   carousel/section links below it), so it gets class="short-page" like
+   About Us/Contact: the pattern shows above 768px, and is suppressed
+   below 768px where there's no room for it to avoid the page's own text
+   (see partials/responsive.css). */
 body{
+    background-image: url(../images/background.png);
     background-color: white;
 }
 
@@ -40,6 +50,53 @@ body{
     font-size: 50px;
 }
 
+/* Top black banner -- placeholder content, swap the text in
+   page_accueil.html for whatever the real announcement ends up being. */
+.flow-top-banner{
+    background-color: #000000;
+    color: #ffffff;
+    text-align: center;
+    padding: 10px 5%;
+    font-family: 'Inclusive Sans', sans-serif;
+    font-size: 14px;
+}
+
+/* Video teaser placeholder -- swap .flow-video-teaser's contents for a
+   real <video> (see the HTML comment next to it in page_accueil.html)
+   once a file/link is provided; the box's size won't need to change. */
+.flow-video-teaser{
+    max-width: 900px;
+    margin: 20px auto;
+    aspect-ratio: 16 / 9;
+    background-color: #063084;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #ffffff;
+    padding: 5%;
+    box-sizing: border-box;
+}
+
+.flow-video-teaser p{
+    font-family: 'Inclusive Sans', sans-serif;
+    font-size: 14px;
+    margin: 0;
+}
+
+.flow-video-teaser p span{
+    display: block;
+    margin-top: 8px;
+    opacity: 0.8;
+    font-size: 12px;
+}
+
+@media (max-width: 767.98px){
+    .flow-video-teaser{
+        margin: 12px auto;
+    }
+}
+
 /*CAROUSEL_1*/
 
 .container{
@@ -50,39 +107,6 @@ body{
     max-height: 20%;
     position: center;
     background-color: white;
-}
-
-.titre_carousel{
-    padding: 15%;
-    text-align: center;
-    font-family: "Homemade Apple", cursive;
-    color: white;
-    font-weight: 700;
-}
-
-.image_numero_2{
-    background-image: url(../images/SolBeni/solbeni_banniere.png);
-    background-size: cover;
-}
-
-.image_numero_3 {
-    background-image: url(../images/sadDiva/sadDiva_still.png);
-    background-size: cover;
-}
-
-.image_numero_4 {
-    background-image: url(../images/lonelyPeople/LPELP_still.png);
-    background-size: cover;
-}
-
-.image_numero_5 {
-    background-image: url(../images/painsDeMiel/Stills_1.1.5.jpg);
-    background-size: cover;
-}
-
-a#carCont{
-    height: 50%;
-    align-self: center;
 }
 
 /*CAROUSEL PROD*/
@@ -137,17 +161,6 @@ a#carCont{
     display: flex;
 }
 
-
-.titre a {
-    text-decoration: none;
-    color: white;
-}
-
-.titre a:hover{
-    font-style: italic;
-    color: white;
-    text-decoration: none;
-}
 
 /*FOOTER*/
 .bas_de_page{
