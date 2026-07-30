@@ -69,8 +69,10 @@
         <div class="film-grid">
 {% for film in films %}
             <a class="film-card" href="{{ film.link }}"{% if film.external %} target="_blank" rel="noopener"{% endif %}>
-                <h4 class="film-card-title">{{ film.titre }}</h4>
-                <p class="film-card-director">by {{ film.director_display }}</p>
+                <div class="film-card-info">
+                    <h4 class="film-card-title">{{ film.titre }}</h4>
+                    <p class="film-card-director">by {{ film.director_display }}</p>
+                </div>
                 <img class="film-card-poster" src="../{{ film.poster_image }}" alt="{{ film.titre }} poster">
             </a>
 {% endfor %}

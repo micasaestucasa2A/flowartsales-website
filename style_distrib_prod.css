@@ -55,6 +55,24 @@ h3{
     text-align: center;
 }
 
+/* h3 sits directly on the body's decorative background (same untouched
+   live mechanism used on the long listing pages). Depending on how the
+   text wraps, the blob can land under part of it -- measured directly:
+   at 375px wide, "dis" of "distributed" renders at rgb(6,48,132) text
+   on an rgb(6,48,132) patch of the image, a 1:1 contrast ratio (fully
+   invisible), on both page_distrib2.html and page_distrib3.html. A
+   solid backdrop fixes this regardless of where the blob ends up,
+   without changing the background mechanism itself. */
+.presentation_distrib_prod h3{
+    display: block;
+    width: fit-content;
+    max-width: 90%;
+    margin: 0 auto;
+    background-color: #ffffff;
+    padding: 8px 20px;
+    border-radius: 8px;
+}
+
 /*NAVIGATION*/
 .navigation{
     margin: 0 auto;
@@ -124,6 +142,25 @@ h3{
     text-decoration: none;
 }
 
+/* Same issue as .presentation_distrib_prod h3, same fix: this block sits
+   on the body's decorative background, and depending on how tall the
+   page is, the blob can land under the first card(s) -- measured
+   directly on all 3 distribution listings at 375px wide: the top card's
+   title+director render at rgb(6,48,132) on an rgb(6,48,132) patch of
+   the image, 1:1 contrast (invisible), while the very next card (just
+   past the blob) is fine. A solid backdrop on every card, not just the
+   first, fixes this regardless of which card ends up over the blob at
+   whatever page height a given listing has. */
+.film-card-info{
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 10px;
+    background-color: #ffffff;
+    padding: 6px 14px;
+    border-radius: 8px;
+}
+
 .film-card-title{
     font-family: "Homemade Apple", cursive;
     font-size: 22px;
@@ -132,7 +169,7 @@ h3{
 
 .film-card-director{
     font-size: 14px;
-    margin: 0 0 10px;
+    margin: 0;
     color: #063084;
 }
 
