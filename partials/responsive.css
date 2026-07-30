@@ -17,17 +17,72 @@
   border: 0;
 }
 
-/* ---------- found during mobile testing: body background tiling ----------
-   body's background-image (style_distrib_prod.css, shared by distrib/prod/
-   infos/contact pages) never set background-repeat, so it defaulted to
-   "repeat". The image is a single 1587x2245px illustration, not a texture,
-   so whenever a page's content is taller than 2245px a second copy gets
-   stamped over whatever text happens to land there (seen on the longer
-   distribution listing pages). Affects every page that loads
-   style_distrib_prod.css; harmless here on pages with no body background
-   image (e.g. the home page). */
+/* Neutralizes style_distrib_prod.css's body{background-image:url(background.png)}.
+   Root cause of every "identical to the original bug" report so far: adding
+   .brand-accent below never removed this rule, so the old raster image kept
+   painting (and re-tiling, since background-repeat defaults to "repeat")
+   behind it the entire time -- .brand-accent's own position was correct in
+   every test, the still-active old image underneath it was not. */
 body {
-  background-repeat: no-repeat;
+  background-image: none;
+}
+
+/* ---------- brand accent (replaces the old body background.png) ----------
+   The previous approach was a single 1587x2245px raster image anchored to
+   the TOP of the body, with two color blobs baked in at fixed pixel
+   offsets. That only ever worked by coincidence: whether a blob landed on
+   top of text depended entirely on how tall the page's content happened to
+   be that day (broke on short pages now, and would just as easily break on
+   long ones again the day their content changes). A no-repeat + a
+   re-shifted variant image were both patches on the same fragile idea.
+
+   This replaces it with a real component: a decorative band drawn in CSS
+   and placed in NORMAL DOCUMENT FLOW right before the footer. Because the
+   footer is always the last thing in the page, this band is structurally
+   guaranteed to render after all real content, at whatever height that
+   ends up being -- it adapts to the content instead of the content having
+   to fit around it (same principle as the carousel height fix and the
+   .texte_film border-radius fix).
+
+   The yellow shape is drawn with clip-path: polygon(), not a circle
+   escaping its box via overflow:hidden -- the earlier version relied on
+   overflow to crop a deliberately oversized, negatively-offset circle,
+   which is exactly the kind of "hope the clipping renders the same
+   everywhere" fragility this project keeps having to fix. clip-path draws
+   only the intended shape in the first place: the ::before element exactly
+   fills its parent (top/left:0, 100%/100%, no offset, no overflow), and
+   the polygon's percentage points carve the visible region directly, with
+   nothing to clip.
+
+   Markup: partials/footer.js always writes a <div class="brand-accent">
+   right before .bas_de_page. It only renders on pages whose <body> carries
+   class="has-brand-accent" (the 6 pages that had the old background.png:
+   the 3 distribution listing pages, production, about us, contact) --
+   the home page and film pages never had this decoration and don't get it
+   here either. */
+.brand-accent {
+  display: none;
+}
+
+body.has-brand-accent .brand-accent {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 40vw;
+  min-height: 180px;
+  max-height: 340px;
+  background-color: #063084;
+}
+
+body.has-brand-accent .brand-accent::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #F9E701;
+  clip-path: polygon(0 0, 100% 0, 100% 20%, 35% 100%, 0 100%);
 }
 
 /* ---------- item 2: fluid poster images on distribution/production listings ----------

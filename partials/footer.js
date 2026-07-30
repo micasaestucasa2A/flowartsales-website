@@ -5,6 +5,7 @@
 // Include with: <script src="../partials/footer.js"></script>
 (function () {
   var FOOTER =
+    '<div class="brand-accent" aria-hidden="true"></div>\n' +
     '<div class="bas_de_page">\n' +
     '    <div class="bdp" id="2">\n' +
     '        <h3><a href="../page_infos/page_infos.html">about us</a></h3>\n' +
