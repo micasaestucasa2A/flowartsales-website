@@ -17,72 +17,34 @@
   border: 0;
 }
 
-/* Neutralizes style_distrib_prod.css's body{background-image:url(background.png)}.
-   Root cause of every "identical to the original bug" report so far: adding
-   .brand-accent below never removed this rule, so the old raster image kept
-   painting (and re-tiling, since background-repeat defaults to "repeat")
-   behind it the entire time -- .brand-accent's own position was correct in
-   every test, the still-active old image underneath it was not. */
-body {
-  background-image: none;
-}
+/* ---------- decorative pattern on short pages (about us, contact) ----------
+   style_distrib_prod.css sets body{background-image:url(images/background.png)}
+   with default position (0% 0%, top-left) and default repeat, full-bleed
+   behind the whole body -- that's the exact live mechanism (verified
+   directly against flowartsales.com) and is left completely untouched here,
+   at every width, for all pages that load that stylesheet (distribution x3,
+   production, and also about us/contact themselves).
 
-/* ---------- brand accent (replaces the old body background.png) ----------
-   The previous approach was a single 1587x2245px raster image anchored to
-   the TOP of the body, with two color blobs baked in at fixed pixel
-   offsets. That only ever worked by coincidence: whether a blob landed on
-   top of text depended entirely on how tall the page's content happened to
-   be that day (broke on short pages now, and would just as easily break on
-   long ones again the day their content changes). A no-repeat + a
-   re-shifted variant image were both patches on the same fragile idea.
-
-   This replaces it with a real component: a decorative band drawn in CSS
-   and placed in NORMAL DOCUMENT FLOW right before the footer. Because the
-   footer is always the last thing in the page, this band is structurally
-   guaranteed to render after all real content, at whatever height that
-   ends up being -- it adapts to the content instead of the content having
-   to fit around it (same principle as the carousel height fix and the
-   .texte_film border-radius fix).
-
-   The yellow shape is drawn with clip-path: polygon(), not a circle
-   escaping its box via overflow:hidden -- the earlier version relied on
-   overflow to crop a deliberately oversized, negatively-offset circle,
-   which is exactly the kind of "hope the clipping renders the same
-   everywhere" fragility this project keeps having to fix. clip-path draws
-   only the intended shape in the first place: the ::before element exactly
-   fills its parent (top/left:0, 100%/100%, no offset, no overflow), and
-   the polygon's percentage points carve the visible region directly, with
-   nothing to clip.
-
-   Markup: partials/footer.js always writes a <div class="brand-accent">
-   right before .bas_de_page. It only renders on pages whose <body> carries
-   class="has-brand-accent" (the 6 pages that had the old background.png:
-   the 3 distribution listing pages, production, about us, contact) --
-   the home page and film pages never had this decoration and don't get it
-   here either. */
-.brand-accent {
-  display: none;
-}
-
-body.has-brand-accent .brand-accent {
-  display: block;
-  position: relative;
-  width: 100%;
-  height: 40vw;
-  min-height: 180px;
-  max-height: 340px;
-  background-color: #063084;
-}
-
-body.has-brand-accent .brand-accent::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: #F9E701;
-  clip-path: polygon(0 0, 100% 0, 100% 20%, 35% 100%, 0 100%);
+   On wide screens this is harmless on about us/contact because the actual
+   text column sits centered with margin on either side, so the image (which
+   starts painting from the body's left edge) doesn't line up with the text.
+   Below 768px that margin disappears -- the text column goes full-width --
+   so the same top-anchored image now paints directly behind the text.
+   Confirmed on a real phone (Safari/iOS), not just emulated: the blob lands
+   on "want us to produce your film" etc. A fixed background-position shift
+   was tried first to dodge it, and a cropped-and-repositioned copy placed
+   before the footer was tried second -- both still left the ORIGINAL
+   full-bleed body background active underneath (style_distrib_prod.css's
+   rule was never scoped away from these two pages), so neither fix actually
+   removed the thing that was overlapping the text; same root cause as the
+   very first background bug this session, reintroduced by not re-checking
+   it here. Simplest correct fix: don't try to reposition or recreate
+   anything on mobile -- just turn the pattern off there for these two
+   pages specifically, and leave >=768px exactly as it already is. */
+@media (max-width: 767.98px) {
+  body.short-page {
+    background-image: none;
+  }
 }
 
 /* ---------- item 2: fluid poster images on distribution/production listings ----------
@@ -248,5 +210,25 @@ body.has-brand-accent .brand-accent::before {
     justify-content: center;
     padding: 0;
     box-sizing: border-box;
+  }
+}
+
+/* ---------- item 6: film template (Infos/Awards/Crew, where-to-watch, photos) ---------- */
+@media (max-width: 767.98px) {
+  .details {
+    flex-direction: column;
+    padding: 5%;
+  }
+  .details-col {
+    width: 100%;
+  }
+  .ou_voir {
+    padding: 0 5%;
+  }
+  .photos_carousel {
+    padding: 5%;
+  }
+  .photos_carousel_item img {
+    height: 180px;
   }
 }
