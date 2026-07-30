@@ -10,6 +10,9 @@ through template_listing.html. Entries with type == "external" (e.g. Les
 Eveillees) are included in the distribution grid using their external_url
 directly as the card's link, since they have no local pages_films/ page.
 
+Also writes films_search_data.js (every film, same shape), which backs
+the site-wide search field injected on every page by partials/header.js.
+
 Re-run this any time films.json changes; it always overwrites the
 previously generated listing pages, so hand-edits to page_distrib*.html
 or page_prod.html will be lost on the next run -- edit films.json instead.
@@ -94,6 +97,17 @@ def main():
     out_path = ROOT / "page_prod" / "page_prod.html"
     out_path.write_text(html, encoding="utf-8", newline="\n")
     print(f"Wrote {out_path.relative_to(ROOT)} ({len(production)} films)")
+
+    # Search data for the site-wide search field (partials/header.js):
+    # every film in films.json, embedded as a JS variable rather than
+    # fetched -- fetch() of a local films.json fails under file://, the
+    # same CORS reason header.js/footer.js use document.write() instead of
+    # fetch for the site's partials.
+    search_cards = [build_card(f) for f in films]
+    search_js = "window.FLOW_FILMS = " + json.dumps(search_cards, ensure_ascii=False, indent=2) + ";\n"
+    out_path = ROOT / "films_search_data.js"
+    out_path.write_text(search_js, encoding="utf-8", newline="\n")
+    print(f"Wrote {out_path.relative_to(ROOT)} ({len(search_cards)} films)")
 
 
 if __name__ == "__main__":

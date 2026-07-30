@@ -55,10 +55,14 @@
   display: none;
 }
 
+/* Unconditional (not just mobile): the search toggle/panel below is
+   positioned absolute against .hautdepage on every page at every width,
+   not just <768px like the hamburger. */
+.hautdepage {
+  position: relative;
+}
+
 @media (max-width: 767.98px) {
-  .hautdepage {
-    position: relative;
-  }
   .hautdepage .hdp[id="1"],
   .hautdepage .hdp[id="3"] {
     display: none;
@@ -254,6 +258,158 @@
 
 .flow-mobile-dropdown-panel a:hover {
   color: #7196B0;
+}
+
+/* ---------- search (every page) ----------
+   Toggle button + panel, injected by partials/header.js into every
+   .hautdepage regardless of variant -- shared here (not a page-specific
+   stylesheet) for the same reason the dropdown CSS above is shared: it's
+   no longer scoped to one page. Positioned absolute against .hautdepage
+   (position:relative set unconditionally near the top of this file), so
+   it never disturbs the 3-column flex layout.
+
+   The right column's content (production text, or the Distribution/
+   Production dropdown, especially with its yellow .hdp-active pill,
+   which is wider than the plain text) can otherwise reach far enough
+   right to sit under the search icon -- measured directly: overlapping
+   by 16px at 800px wide on the Shorts page, where "production" is both
+   the active (yellow, padded) dropdown AND on the same side as the
+   icon. Reserving room on .hautdepage itself (not just moving the icon)
+   shrinks all 3 flex columns proportionally, pushing that content left
+   clear of the icon regardless of which side is active. Desktop only --
+   below 768px columns 1/3 are hidden entirely (mobile hamburger instead),
+   so there's nothing for the icon to collide with there. */
+@media (min-width: 768px) {
+  .hautdepage {
+    padding-right: 60px;
+  }
+}
+
+.flow-search-toggle {
+  position: absolute;
+  top: 50%;
+  right: 15px;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 25;
+}
+
+.flow-search-icon {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #063084;
+  border-radius: 50%;
+  position: relative;
+}
+
+.flow-search-icon::after {
+  content: '';
+  position: absolute;
+  width: 2px;
+  height: 8px;
+  bottom: -7px;
+  right: -1px;
+  background-color: #063084;
+  border-radius: 1px;
+  transform: rotate(-45deg);
+}
+
+.flow-search-toggle:hover .flow-search-icon,
+.flow-search-toggle:hover .flow-search-icon::after {
+  border-color: #7196B0;
+  background-color: #7196B0;
+}
+
+.flow-search-panel {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 15px;
+  width: 280px;
+  max-width: calc(100vw - 30px);
+  box-sizing: border-box;
+  background-color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-radius: 6px;
+  padding: 12px;
+  z-index: 40;
+}
+
+.flow-search-panel.open {
+  display: block;
+}
+
+.flow-search-input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  font-size: 16px;
+  font-family: 'Inclusive Sans', sans-serif;
+  color: #063084;
+  border: 1px solid rgba(6, 48, 132, 0.3);
+  border-radius: 4px;
+}
+
+.flow-search-results {
+  margin-top: 8px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.flow-search-result {
+  display: block;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 10px 8px;
+  font-family: "Homemade Apple", cursive;
+  font-size: 18px;
+  color: #063084;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(6, 48, 132, 0.1);
+}
+
+.flow-search-result:last-child {
+  border-bottom: none;
+}
+
+.flow-search-result:hover {
+  color: #7196B0;
+}
+
+/* Director name only, not the title: the site's actual body-text font
+   (verified via computed style on a film page's .synopsis p -- Raleway,
+   from style_general.css's body rule -- not Red Rose/Inclusive Sans as
+   CLAUDE.md's charter section says, which isn't what actually renders).
+   font-size dropped slightly below the title's 18px so it doesn't read
+   as equally emphasized next to the cursive title. */
+.flow-search-result-director {
+  font-family: 'Raleway', sans-serif;
+  font-size: 15px;
+}
+
+.flow-search-empty {
+  margin: 8px 0;
+  font-family: 'Inclusive Sans', sans-serif;
+  font-size: 14px;
+  color: #063084;
+  text-align: center;
+}
+
+@media (max-width: 767.98px) {
+  .flow-search-panel {
+    right: 8px;
+    width: calc(100vw - 16px);
+  }
 }
 
 /* ---------- item 4: film detail page — single column below 768px ---------- */
