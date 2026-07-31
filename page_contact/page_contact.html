@@ -4,7 +4,7 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>FLØW - Actualités</title>
+        <title>FLØW - Contact</title>
         
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
 
@@ -31,34 +31,79 @@
             <h1></h1>
         </div>
 
-        <div class="buffer"></div>
+        <br>
+        <br>
 
         <h1 id="contact">Contact</h1>
-        <div class="texte_contact">
-            <h3 id="contact">How to get in touch</h3>
-            <br>
-            <br>
-            <h5 id="contact">You want us to produce your film :</h5>
-            <p><a href="mailto:contact@flowartsales.com" id="contact">send an e-mail here</a></p>
-            <br>
-            <h5 id="contact">You want us to distribute your film :</h5>
-            <p><a href="mailto:contact@flowartsales.com" id="contact">send an e-mail here</a></p>
-            <br>
-            <h5 id="contact">You have another question :</h5>
-            <p><a href="mailto:contact@flowartsales.com" id="contact">send an e-mail here</a></p>
-            <br>
-            <br>
-            <h5 id="contact">Our socials :</h5>
-            <p><a href="https://www.instagram.com/flowsalesprod/?hl=fr " id="contact">Instagram</a></p>
-            <p><a href="https://www.linkedin.com/company/fl%C3%B8w/" id="contact">Linkedin</a></p>
+
+        <br>
+
+        <div class="contact-content">
+            <div class="contact-form-wrap">
+                <h3>Send us a message</h3>
+                <form id="flow-contact-form" novalidate>
+                    <label for="cf-name">Your name</label>
+                    <input type="text" id="cf-name" name="name" autocomplete="name">
+
+                    <label for="cf-email">Your email</label>
+                    <input type="email" id="cf-email" name="email" autocomplete="email">
+
+                    <label for="cf-role">You are...</label>
+                    <select id="cf-role" name="role">
+                        <option value="a director">a director</option>
+                        <option value="a production company">a production company</option>
+                        <option value="a festival">a festival</option>
+                        <option value="other">other</option>
+                    </select>
+
+                    <label for="cf-message">Message</label>
+                    <textarea id="cf-message" name="message" rows="5"></textarea>
+
+                    <p class="contact-form-error" id="cf-error" role="alert" aria-live="polite"></p>
+
+                    <button type="submit" class="contact-form-submit">Send</button>
+                </form>
+            </div>
+
+            <div class="contact-info">
+                <div class="contact-info-block">
+                    <h5>Email us directly</h5>
+                    <p><a href="mailto:juliette@flowartsales.com">juliette@flowartsales.com</a></p>
+                    <p><a href="mailto:floriane@flowartsales.com">floriane@flowartsales.com</a></p>
+                    <p><a href="mailto:contact@flowartsales.com">contact@flowartsales.com</a></p>
+                </div>
+
+                <div class="contact-info-block">
+                    <h5>Head office</h5>
+                    <p>27 rue des Riez<br>Herlies, 59134</p>
+                    <h5>Paris office</h5>
+                    <p>2 rue Éluard<br>Montreuil, 93100</p>
+                </div>
+
+                <div class="reseaux" id="contact">
+                    <h5>Our socials</h5>
+                    <div class="reseaux-logos">
+                        <a href="https://www.linkedin.com/company/86687130" target="_blank" rel="noopener" aria-label="Fløw on LinkedIn">
+                            <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="4" fill="currentColor"/><path d="M7.2 9.6h2.9V17H7.2V9.6zM8.65 8.4a1.65 1.65 0 1 1 0-3.3 1.65 1.65 0 0 1 0 3.3zM11.4 9.6h2.78v1.01h.04c.39-.7 1.33-1.44 2.74-1.44 2.93 0 3.47 1.83 3.47 4.22V17h-2.9v-3.2c0-.76-.02-1.75-1.13-1.75-1.13 0-1.3.83-1.3 1.7V17h-2.9V9.6z" fill="#fff"/></svg>
+                        </a>
+                        <a href="https://www.instagram.com/flowsalesprod/" target="_blank" rel="noopener" aria-label="Fløw on Instagram">
+                            <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
 
-
+        <div class="contact-legal">
+            <h5>Legal notice</h5>
+            <p>Mentions légales à venir.</p>
+        </div>
 
         <div class="buffer"></div>
         <div class="buffer"></div>
-        
+
         <script src="../partials/footer.js"></script>
+        <script src="contact-form.js"></script>
 
 
 

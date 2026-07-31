@@ -206,9 +206,236 @@ a#contact:hover{
     font-style: italic;
 }
 
+.contact-content{
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 5%;
+    box-sizing: border-box;
+    display: flex;
+    gap: 60px;
+    text-align: left;
+}
+
+/* Solid white card, not per-label backdrops: measured directly (canvas
+   pixel sampling + contrast ratio, same method used earlier for the
+   listings' intro text/card titles) that the ENTIRE left column --
+   heading and all 4 form labels -- sits inside the decorative
+   background's blue blob at this page's actual content position,
+   contrast 1:1 (invisible) on every one of them. A shared opaque panel
+   fixes all of them at once and reads as an intentional "form card"
+   rather than patched-up text, regardless of where the blob ends up. */
+.contact-form-wrap{
+    flex: 1;
+    min-width: 0;
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    border-radius: 6px;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+.contact-form-wrap h3{
+    text-align: left;
+    margin-top: 0;
+}
+
+#flow-contact-form{
+    display: flex;
+    flex-direction: column;
+}
+
+#flow-contact-form label{
+    margin-top: 14px;
+    margin-bottom: 4px;
+    font-family: 'Inclusive Sans', sans-serif;
+    font-size: 14px;
+    color: #063084;
+}
+
+#flow-contact-form input,
+#flow-contact-form select,
+#flow-contact-form textarea{
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    font-family: 'Inclusive Sans', sans-serif;
+    font-size: 15px;
+    color: #063084;
+    border: 1px solid rgba(6, 48, 132, 0.3);
+    border-radius: 4px;
+}
+
+#flow-contact-form textarea{
+    resize: vertical;
+}
+
+.contact-form-error{
+    min-height: 1.2em;
+    margin: 10px 0 0;
+    font-family: 'Inclusive Sans', sans-serif;
+    font-size: 14px;
+    color: #c0392b;
+}
+
+/* Same visual design as .RScre (pages_films/page_films.css's "Request
+   Screening" button) but a fresh class, not a shared one -- this page
+   doesn't load page_films.css, so reusing .RScre by name here would
+   have resolved to no rule at all (found by checking the button's
+   actual computed style: plain browser-default gray/black, not blue). */
+.contact-form-submit{
+    align-self: flex-start;
+    margin-top: 16px;
+    padding: 10px 24px;
+    background-color: #063084;
+    color: #ffffff;
+    border: none;
+    border-radius: 2px;
+    font-family: 'Inclusive Sans', sans-serif;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2), 0 6px 20px 0 rgba(0,0,0,0.19);
+}
+
+.contact-form-submit:hover{
+    background-color: #7196B0;
+}
+
+.contact-info{
+    flex: 1;
+    min-width: 0;
+}
+
+.contact-info-block{
+    margin-bottom: 30px;
+}
+
+.contact-info-block h5{
+    margin-bottom: 6px;
+}
+
+.contact-info-block p{
+    margin: 0 0 4px;
+}
+
+.reseaux h5{
+    margin-bottom: 10px;
+}
+
+.reseaux-logos{
+    display: flex;
+    gap: 16px;
+}
+
+.reseaux-logos a{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    color: #063084;
+}
+
+.reseaux-logos a:hover{
+    color: #7196B0;
+}
+
+.contact-legal{
+    max-width: 900px;
+    margin: 60px auto 0;
+    padding: 20px 5%;
+    box-sizing: border-box;
+    border-top: 1px solid rgba(6, 48, 132, 0.15);
+    text-align: center;
+}
+
+.contact-legal p{
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+@media (max-width: 767.98px){
+    .contact-content{
+        flex-direction: column;
+        gap: 30px;
+    }
+}
+
 /*ABOUT US*/
 p#aboutus{
     text-align: center;
     border-radius: 2px;
+}
+
+.about-content{
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 5%;
+    box-sizing: border-box;
+}
+
+.about-intro p{
+    text-align: center;
+    margin: 0 0 1.2em;
+}
+
+.about-team{
+    margin-top: 60px;
+    text-align: center;
+}
+
+/* Placeholder for the client's photo (Juliette & Floriane together, one
+   circular shot) -- see the HTML comment next to it in page_infos.html
+   for the Drive folder link. Swap background-image here once downloaded,
+   no markup change needed. */
+.about-team-photo{
+    width: 220px;
+    height: 220px;
+    margin: 0 auto 30px;
+    border-radius: 50%;
+    background-color: #063084;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.about-team-photo span{
+    color: #ffffff;
+    font-family: 'Inclusive Sans', sans-serif;
+    font-size: 14px;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.about-team-bios{
+    display: flex;
+    gap: 40px;
+    text-align: left;
+    margin-top: 30px;
+}
+
+.about-bio{
+    flex: 1;
+    min-width: 0;
+}
+
+.about-bio h3{
+    font-family: "Homemade Apple", cursive;
+    font-size: 28px;
+    text-align: center;
+    margin: 0 0 10px;
+}
+
+.about-bio p{
+    margin: 0;
+}
+
+@media (max-width: 767.98px){
+    .about-team-bios{
+        flex-direction: column;
+        gap: 30px;
+    }
 }
 
