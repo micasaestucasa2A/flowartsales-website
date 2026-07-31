@@ -1,5 +1,21 @@
 # FLØW WEB
 
+## État de la session (2026-07-31) — à lire avant de reprendre
+
+**Tout ce qui suit est committé, rien en attente côté code :**
+- Header centralisé (`partials/header.js`) : variantes `both`/`distrib`/`prod` (liens statiques, pages about us/contact/fiches films) et `nav` (menus déroulants Distribution → Catalogue/Line Up, Production → Shorts/In Development, clic ou survol desktop, accordéon mobile, catégorie active surlignée en jaune). Recherche de films (icône loupe + panneau, filtre titre/réalisateur) injectée par ce même header sur toutes les pages, données dans `films_search_data.js` (généré par `generate_listings.py`, pas de `fetch()` pour rester compatible `file://`).
+- `films.json` + `generate_films.py` (fiches films individuelles) + `generate_listings.py` (listings Catalogue/Shorts + grille 4/2/1 colonnes) : source de vérité unique, Supernova entièrement retiré (données, listings, carrousel accueil, orphelins `page_supernova.html`/`images/supernova/` supprimés).
+- Accueil : fond décoratif restauré (`body.short-page`, motif masqué <768px), carrousel remplacé par un vrai teaser vidéo (`page_accueil/teaser.mp4` + poster), bannière noire (placeholder en attente du texte réel de la cliente).
+- Contrastes texte/motif décoratif vérifiés et corrigés sur les listings.
+
+**En cours** : contenu réel des pages About Us et Contact (texte de présentation, bios, coordonnées) — voir historique de conversation pour le détail exact demandé par la cliente.
+
+**Connu, pas encore traité** :
+- "La Passante" apparaît 2 fois dans le listing Catalogue (2022 et 2023) — confirmé attendu par la cliente, pas un bug.
+- Photo de Juliette/Floriane (dossier Drive fourni par la cliente) : pas encore récupérée, placeholder circulaire en attendant.
+
+---
+
 Site statique (HTML/CSS/JS pur, aucun build tool) pour FLØW, société de production et distribution de courts métrages. Le site est ouvert directement en local (`file://`) et/ou déployé tel quel — toute solution technique doit fonctionner dans les deux cas.
 
 ## Structure du projet
