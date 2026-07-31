@@ -37,8 +37,13 @@ h3{
     background-position: center;
 }
 
+/* Supernova was sold and pulled from the catalogue -- its still can't be
+   used anywhere on the site anymore. Temporary fix: reuse the exact same
+   image as Distribution (below) rather than inventing a new one, until
+   the client provides a real Production-specific visual, if she wants
+   one -- same file, same rule value, not a new asset. */
 .image_illustration#production{
-    background-image: url('images/supernova/supernova_still.jpg');
+    background-image: url('images/laPassante/la_passante_still.png');
 }
 
 .image_illustration#distribution{
