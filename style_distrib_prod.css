@@ -462,11 +462,11 @@ p#aboutus{
 }
 
 .about-bio-photo#juliette{
-    background-image: url('../images/photo_juliette.jpg');
+    background-image: url('images/photo_juliette.jpg');
 }
 
 .about-bio-photo#floriane{
-    background-image: url('../images/photo_floriane.jpg');
+    background-image: url('images/photo_floriane.jpg');
 }
 
 .about-team-bios{
