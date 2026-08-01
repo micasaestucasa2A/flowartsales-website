@@ -461,6 +461,192 @@
   }
 }
 
+/* ---------- viewport-fit: accueil / about us / contact only ----------
+   Goal: header and footer (nav links, about us/contact links) always
+   visible, zero page-level scroll, on these 3 pages only -- explicitly
+   NOT the catalogue/listing pages or individual film pages, which have
+   too much content to ever fit one screen and aren't meant to.
+
+   Scoped to a dedicated .viewport-fit class (added only to these 3
+   pages' <body>), not to .short-page: .short-page is also used by
+   page_lineup.html and page_indevelopment.html (for the decorative
+   background suppression above), and those two must stay untouched.
+
+   Mechanism: body becomes a column flexbox pinned to exactly one
+   viewport tall (100dvh accounts for mobile browser chrome; 100vh is
+   the fallback for browsers without dvh support). header.js/footer.js's
+   injected markup and the page's own <script> tags are non-flex (already
+   display:none by default) so they don't interfere. Everything between
+   header and footer is wrapped in a single .vf-scroll div, which is the
+   one flexible child (flex:1) and absorbs any remaining space -- on
+   accueil and contact this fits with room to spare at normal desktop/
+   mobile sizes (verified), so .vf-scroll never actually needs to scroll
+   there. About Us is the one exception: its real content (7 intro
+   paragraphs + two full bios) is roughly 900 words, which cannot fit
+   legibly in a single screen at any reasonable font size -- rather than
+   shrinking that text to the point of being unreadable, or letting the
+   whole page scroll (defeating the point), .vf-scroll scrolls
+   internally there. Header and footer -- the actual "reach these links
+   without scrolling" requirement -- stay pinned and visible regardless. */
+body.viewport-fit {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+body.viewport-fit .vf-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Accueil only: its content (just the video) is shorter than the
+   available space at most screen sizes, which otherwise left it
+   stranded at the top with a large dead gap above the footer.
+   display:flex here doesn't conflict with the scroll behavior above --
+   on the rare viewport short enough that the video doesn't fit,
+   overflow-y:auto still kicks in and this simply has no visible effect.
+   Not applied to Contact/About Us: centering a flex column that's
+   taller than its box pushes the start of the content off-screen
+   above the scrollable area, which would be wrong for pages that
+   *do* need their inner scroll. */
+.vf-scroll.vf-center {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Shrink the purely-decorative hero strip on these 3 pages only --
+   .image_illustration's padding:10% (of width) is fine on pages with
+   room to spare (catalogue/film pages), but on a fixed one-screen
+   budget it was eating 250px+ for an empty div. Left untouched
+   everywhere else. */
+body.viewport-fit .image_illustration {
+  padding: 2% 10%;
+}
+
+/* Accueil's black banner + header, and every page's footer, also get a
+   little air taken out -- scoped here so catalogue/film pages (which
+   share .bas_de_page/.hautdepage) are unaffected. */
+body.viewport-fit .hautdepage {
+  padding-top: 0.6%;
+  padding-bottom: 0.6%;
+}
+
+body.viewport-fit .hdp img {
+  height: 56px;
+}
+
+body.viewport-fit .bas_de_page {
+  padding: 1% 2%;
+}
+
+body.viewport-fit .flow-video-teaser {
+  margin: 12px auto;
+}
+
+body.viewport-fit h1 {
+  margin: 0.2em 0;
+}
+
+/* Contact form: same fields, tighter vertical rhythm. */
+body.viewport-fit .contact-form-wrap {
+  padding: 14px 20px;
+}
+
+body.viewport-fit .contact-form-wrap h3 {
+  margin-bottom: 4px;
+}
+
+body.viewport-fit #flow-contact-form label {
+  margin-top: 8px;
+  margin-bottom: 2px;
+}
+
+body.viewport-fit #flow-contact-form input,
+body.viewport-fit #flow-contact-form select,
+body.viewport-fit #flow-contact-form textarea {
+  padding: 5px 8px;
+}
+
+body.viewport-fit #flow-contact-form textarea {
+  height: 60px;
+}
+
+body.viewport-fit .contact-form-submit {
+  margin-top: 10px;
+  padding: 7px 20px;
+}
+
+body.viewport-fit .contact-info-block {
+  margin-bottom: 14px;
+}
+
+body.viewport-fit .contact-legal {
+  margin-top: 10px;
+  padding: 6px 5% 0;
+}
+
+body.viewport-fit .about-team {
+  margin-top: 24px;
+}
+
+body.viewport-fit .about-bio-photo {
+  width: 140px;
+  height: 140px;
+  margin-bottom: 10px;
+}
+
+body.viewport-fit .about-intro p {
+  margin: 0 0 0.6em;
+}
+
+/* Mobile-only: contact-content stacks (form above info) instead of
+   sitting side by side, so it needs tighter vertical rhythm than
+   desktop just to get close to fitting -- desktop already fits exactly
+   with the shared rules above and doesn't need this. */
+@media (max-width: 767.98px) {
+  body.viewport-fit .contact-content {
+    gap: 14px;
+  }
+  body.viewport-fit .contact-form-wrap {
+    padding: 10px 16px;
+  }
+  body.viewport-fit #flow-contact-form label {
+    margin-top: 5px;
+    margin-bottom: 1px;
+  }
+  body.viewport-fit #flow-contact-form input,
+  body.viewport-fit #flow-contact-form select {
+    padding: 4px 8px;
+  }
+  body.viewport-fit #flow-contact-form textarea {
+    height: 40px;
+    padding: 4px 8px;
+  }
+  body.viewport-fit .contact-form-submit {
+    margin-top: 6px;
+    padding: 6px 18px;
+  }
+  body.viewport-fit .contact-info-block {
+    margin-bottom: 8px;
+  }
+  body.viewport-fit .contact-info-block h5,
+  body.viewport-fit .reseaux h5 {
+    margin: 0 0 3px;
+  }
+  body.viewport-fit .contact-info-block p {
+    margin: 0 0 2px;
+  }
+  body.viewport-fit .contact-form-error {
+    min-height: 0;
+    margin: 4px 0 0;
+  }
+}
+
 /* ---------- item 6: film template (Infos/Awards/Crew, where-to-watch, photos) ---------- */
 @media (max-width: 767.98px) {
   .details {
