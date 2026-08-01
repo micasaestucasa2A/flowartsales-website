@@ -103,7 +103,7 @@ def main():
         active_side="production",
         hero_id="production",
         intro_text="here are all movies produced by Flow",
-        show_contact_link=True,
+        show_contact_link=False,
         pagination=None,
         films=[build_card(f) for f in production],
     )
