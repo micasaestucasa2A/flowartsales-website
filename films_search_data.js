@@ -90,7 +90,7 @@ window.FLOW_FILMS = [
   {
     "titre": "Mes Racines d'Amour",
     "director_display": "Juliette MARRECAU",
-    "poster_image": "images/Racines/Affiche_textemarron.png",
+    "poster_image": "images/Racines/Affiche_textemarron.jpg",
     "link": "../pages_films/page_racines.html",
     "external": false,
     "resume_short": "In the absence of her mother, Alice, a young, lively and joyful girl (7), is put in charge of taking care of Paul (10), her older brother, who is dependent on a wheelchair. Forced (...)"
