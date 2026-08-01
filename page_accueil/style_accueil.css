@@ -50,22 +50,26 @@ body{
     font-size: 50px;
 }
 
-/* Top black banner -- "plug and play": background-image points at a file
-   that doesn't exist yet, so it silently fails to load and the black
-   background-color shows through exactly as before. The moment a real
-   image is dropped in at that exact path/filename, it appears
-   automatically, no code change needed -- see MEDIAS-A-COMPLETER.md. The
-   placeholder text in page_accueil.html renders on top either way. */
+/* Top banner -- on-brand blue gradient (same two blues as the rest of
+   the charte, #063084/#7196B0) instead of a flat black that didn't
+   match anything else on the site. Still "plug and play" for a future
+   client-provided image: background-image is a 2-layer stack, real
+   photo on top, gradient underneath as fallback -- listed first, an
+   image layer that fails to load (the file doesn't exist yet) simply
+   lets the gradient layer beneath it show through, no plain black
+   anymore either way. See MEDIAS-A-COMPLETER.md. Conditional visibility
+   (page_accueil.html/banniere.js) unaffected -- purely visual change. */
 .flow-top-banner{
-    background-color: #000000;
-    background-image: url(../images/banniere_accueil.jpg);
-    background-size: cover;
-    background-position: center;
+    background-color: #063084;
+    background-image: url(../images/banniere_accueil.jpg), linear-gradient(90deg, #063084, #7196B0);
+    background-size: cover, cover;
+    background-position: center, center;
     color: #ffffff;
     text-align: center;
-    padding: 10px 5%;
-    font-family: 'Inclusive Sans', sans-serif;
-    font-size: 14px;
+    padding: 6px 5%;
+    font-family: "Homemade Apple", cursive;
+    font-size: 17px;
+    letter-spacing: 0.2px;
 }
 
 /* Home page hero video (teaser.mp4). Box kept from the earlier

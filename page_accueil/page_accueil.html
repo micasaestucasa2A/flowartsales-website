@@ -22,10 +22,21 @@
 </head>
 <body class="short-page viewport-fit">
 
-    <!-- placeholder: replace with the real announcement text once decided -->
-    <div class="flow-top-banner">
-      <p>Banner placeholder &mdash; replace with real content</p>
+    <!-- Banniere d'actualite : texte modifiable dans banniere.js, dans
+         ce meme dossier -- voir AJOUTER-UN-FILM.md. Si le texte est
+         vide, la banniere entiere (et l'espace qu'elle occupe) disparait. -->
+    <div class="flow-top-banner" id="flow-top-banner" hidden>
+      <p id="flow-banner-text"></p>
     </div>
+    <script src="banniere.js"></script>
+    <script>
+      (function () {
+        var text = (window.FLOW_BANNER_TEXT || '').trim();
+        if (!text) return;
+        document.getElementById('flow-banner-text').textContent = text;
+        document.getElementById('flow-top-banner').hidden = false;
+      })();
+    </script>
 
           <!-- header (includes the search icon/panel, every page) -->
           <script src="../partials/header.js" data-variant="nav"></script>
