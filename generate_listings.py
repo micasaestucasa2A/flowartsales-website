@@ -28,6 +28,18 @@ FILMS_JSON = ROOT / "films.json"
 DISTRIB_PAGES = ["page_distrib.html", "page_distrib2.html", "page_distrib3.html"]
 
 
+def truncate_resume(text, max_len=180):
+    """First ~max_len chars of a film's synopsis, cut at a word boundary,
+    for the poster hover tooltip -- not a new field, just a shortened
+    view of films.json's existing "resume" text."""
+    if not text:
+        return ""
+    text = text.strip()
+    if len(text) <= max_len:
+        return text
+    return text[:max_len].rsplit(" ", 1)[0] + " (...)"
+
+
 def build_card(film):
     is_external = film.get("type") == "external"
     return {
@@ -36,6 +48,7 @@ def build_card(film):
         "poster_image": film["poster_image"],
         "link": film["external_url"] if is_external else f"../pages_films/page_{film['slug']}.html",
         "external": is_external,
+        "resume_short": truncate_resume(film.get("resume")),
     }
 
 

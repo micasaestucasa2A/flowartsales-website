@@ -191,8 +191,71 @@ h3{
     opacity: 0.8;
 }
 
+.film-card-poster-wrap{
+    position: relative;
+}
+
+/* Synopsis tooltip on poster hover -- mouse-only (real hover + fine
+   pointer), so it never shows up as a stuck/awkward overlay on touch
+   devices, which don't have a real ":hover" state. Reuses films.json's
+   existing "resume" text (truncated in generate_listings.py), no new
+   data. */
+.film-card-tooltip{
+    display: none;
+}
+
+@media (hover: hover) and (pointer: fine){
+    .film-card-tooltip{
+        display: block;
+        position: absolute;
+        left: 50%;
+        bottom: calc(100% + 8px);
+        transform: translateX(-50%);
+        width: 220px;
+        max-width: 90vw;
+        box-sizing: border-box;
+        background-color: #ffffff;
+        color: #063084;
+        border: 1px solid rgba(6, 48, 132, 0.15);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        border-radius: 6px;
+        padding: 10px 12px;
+        font-family: 'Raleway', sans-serif;
+        font-size: 13px;
+        line-height: 1.4;
+        text-align: left;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.15s;
+        z-index: 15;
+        pointer-events: none;
+    }
+
+    .film-card-poster-wrap:hover .film-card-tooltip{
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
 .presentation_distrib_prod p{
     text-align: center;
+}
+
+/* Line Up PDF link -- same yellow as the active nav category
+   (.hdp-active) and the pagination #current button, so it reads as a
+   deliberate highlight rather than a plain text link. */
+.lineup-highlight{
+    display: inline-block;
+    background-color: #F9E701;
+    color: #063084;
+    padding: 6px 18px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.lineup-highlight:hover{
+    background-color: #e6d400;
+    color: #063084;
 }
 
 .actu{

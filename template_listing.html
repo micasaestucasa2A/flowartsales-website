@@ -73,7 +73,12 @@
                     <h4 class="film-card-title">{{ film.titre }}</h4>
                     <p class="film-card-director">by {{ film.director_display }}</p>
                 </div>
-                <img class="film-card-poster" src="../{{ film.poster_image }}" alt="{{ film.titre }} poster">
+                <div class="film-card-poster-wrap">
+                    <img class="film-card-poster" src="../{{ film.poster_image }}" alt="{{ film.titre }} poster">
+{% if film.resume_short %}
+                    <span class="film-card-tooltip">{{ film.resume_short }}</span>
+{% endif %}
+                </div>
             </a>
 {% endfor %}
         </div>
