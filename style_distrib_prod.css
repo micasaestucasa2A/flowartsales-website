@@ -383,30 +383,27 @@ p#aboutus{
     text-align: center;
 }
 
-/* Placeholder for the client's photo (Juliette & Floriane together, one
-   circular shot) -- see the HTML comment next to it in page_infos.html
-   for the Drive folder link. Swap background-image here once downloaded,
-   no markup change needed. */
-.about-team-photo{
+/* One photo per bio, real final photos (not placeholders) at
+   images/photo_juliette.jpg and images/photo_floriane.jpg. Still
+   "plug and play" if either ever needs swapping -- see
+   MEDIAS-A-COMPLETER.md. background-color is the fallback if a file is
+   ever missing. */
+.about-bio-photo{
     width: 220px;
     height: 220px;
-    margin: 0 auto 30px;
+    margin: 0 auto 20px;
     border-radius: 50%;
     background-color: #063084;
     background-size: cover;
     background-position: center;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
 }
 
-.about-team-photo span{
-    color: #ffffff;
-    font-family: 'Inclusive Sans', sans-serif;
-    font-size: 14px;
-    padding: 0 20px;
-    text-align: center;
+.about-bio-photo#juliette{
+    background-image: url('../images/photo_juliette.jpg');
+}
+
+.about-bio-photo#floriane{
+    background-image: url('../images/photo_floriane.jpg');
 }
 
 .about-team-bios{
