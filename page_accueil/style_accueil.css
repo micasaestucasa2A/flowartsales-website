@@ -50,10 +50,17 @@ body{
     font-size: 50px;
 }
 
-/* Top black banner -- placeholder content, swap the text in
-   page_accueil.html for whatever the real announcement ends up being. */
+/* Top black banner -- "plug and play": background-image points at a file
+   that doesn't exist yet, so it silently fails to load and the black
+   background-color shows through exactly as before. The moment a real
+   image is dropped in at that exact path/filename, it appears
+   automatically, no code change needed -- see MEDIAS-A-COMPLETER.md. The
+   placeholder text in page_accueil.html renders on top either way. */
 .flow-top-banner{
     background-color: #000000;
+    background-image: url(../images/banniere_accueil.jpg);
+    background-size: cover;
+    background-position: center;
     color: #ffffff;
     text-align: center;
     padding: 10px 5%;
@@ -162,7 +169,7 @@ body{
 
 .bdp{
     text-align: center;
-    width: 33%;
+    flex: 1;
 }
 
 .bdp a{

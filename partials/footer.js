@@ -12,9 +12,6 @@
     '    <div class="bdp" id="3">\n' +
     '        <h3><a href="../page_contact/page_contact.html">contact</a></h3>\n' +
     '    </div>\n' +
-    '    <div class="bdp" id="4">\n' +
-    '        <h3><a href="../images/Line up Fløw Art Sales.pdf" download>our line-up</a></h3>\n' +
-    '    </div>\n' +
     '</div>';
 
   document.write(FOOTER);
