@@ -58,7 +58,7 @@ window.FLOW_FILMS = [
   {
     "titre": "La Pursé",
     "director_display": "Gabriel Nóbrega & Lucas René",
-    "poster_image": "images/purse/purse_affiche.png",
+    "poster_image": "images/purse/purse_affiche.jpg",
     "link": "../pages_films/page_purse.html",
     "external": false,
     "resume_short": "In a quiet suburban neighborhood, lives Mr. Badú, an octogenarian taxidermist of questionable taste. He's madly in love with his neighbor, Mrs. Aurelia, a short-sighted wrinkly (...)"
@@ -130,7 +130,7 @@ window.FLOW_FILMS = [
   {
     "titre": "Sol Béni",
     "director_display": "Maky Margaridis & Tristan Feres",
-    "poster_image": "images/SolBeni/solbeni_affiche.png",
+    "poster_image": "images/SolBeni/solbeni_affiche.jpg",
     "link": "../pages_films/page_solbeni.html",
     "external": false,
     "resume_short": "Facing a close goodbye, two friends meet on the football field on which they grew up. As one is about to leave, the other one is full of nostalgia for the past. \"Sol Béni\" (...)"
