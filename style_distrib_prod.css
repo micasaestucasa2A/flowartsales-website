@@ -166,16 +166,45 @@ h3{
     border-radius: 8px;
 }
 
+/* min-height reserves room for the longest title across all 22 films
+   in films.json, not just what happened to be visible while testing.
+   .film-card-info is width:fit-content with max-width:100% of the
+   grid column, so how much a given title wraps depends on the actual
+   column width -- narrower at more columns, and narrowest right at
+   1024px (the exact threshold the grid switches to 4 columns; beyond
+   that, more viewport width only means more total columns, not a
+   narrower one). Measured every title's natural wrap against that
+   real 1024px column width (211.9px) via an off-screen probe mirroring
+   the live width:fit-content/max-width mechanism, not a width guessed
+   from whatever card happened to be on screen -- an earlier version of
+   this measurement did exactly that and completely missed a case (the
+   director-name version of this same bug, see .film-card-director).
+   "Lonely People Envy Lonely People" is the true worst case at 3
+   lines, everything else is 1-2. Without this, posters on a row with
+   a longer-wrapping title sat visibly lower than their row-mates,
+   since posters are plain block siblings below the title with nothing
+   forcing equal row heights. 3lh (3 line-heights, the modern CSS unit)
+   rather than a manually-computed em multiplier, so it's correct
+   regardless of this element's actual line-height ratio -- but if a
+   future film title needs a 4th line, this needs re-measuring the
+   same way, not just bumping the number. */
 .film-card-title{
     font-family: "Homemade Apple", cursive;
     font-size: 22px;
     margin: 0 0 2px;
+    min-height: 3lh;
 }
 
+/* Same bug, same fix, same measurement method as .film-card-title
+   above -- found after the title fix shipped: "Gabriel Nóbrega &
+   Lucas René" and "Maky Margaridis & Tristan Feres" both wrap to 2
+   lines at the real 1024px column width, every other director name
+   is 1. 2lh reserves that regardless of this element's line-height. */
 .film-card-director{
     font-size: 14px;
     margin: 0;
     color: #063084;
+    min-height: 2lh;
 }
 
 /* Fixed poster slot (2:3, the standard movie-poster ratio) with
@@ -199,13 +228,21 @@ h3{
     opacity: 0.8;
 }
 
+/* No overflow:hidden here (on purpose, unlike an earlier version):
+   the poster's own crop comes entirely from object-fit:cover on
+   .film-card-poster below, which is already sized 100%/100% of this
+   wrap via aspect-ratio -- object-fit clips the image's rendered
+   pixels to the element's own box, it doesn't need overflow:hidden on
+   the parent to do that. That overflow:hidden had a real side effect
+   though: the synopsis tooltip (.film-card-tooltip) is also a child
+   of this wrap, positioned *above* it (bottom: calc(100% + 8px)) --
+   overflow:hidden was clipping it out of existence on hover. */
 .film-card-poster-wrap{
     position: relative;
     width: 100%;
     max-width: 220px;
     aspect-ratio: 2 / 3;
     margin: 0 auto;
-    overflow: hidden;
 }
 
 /* Synopsis tooltip on poster hover -- mouse-only (real hover + fine
