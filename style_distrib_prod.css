@@ -178,12 +178,20 @@ h3{
     color: #063084;
 }
 
+/* Fixed poster slot (2:3, the standard movie-poster ratio) with
+   object-fit:cover, not "height:auto" -- posters come from many
+   different sources with wildly different native ratios (portrait,
+   but also occasional landscape/mis-cropped files), and height:auto
+   let each card grow to its own image's native aspect ratio, so a
+   landscape poster rendered short and wide right next to normal
+   portrait ones, breaking the grid's alignment. aspect-ratio (not a
+   fixed px height) so it still scales correctly across the 1/2/4
+   column breakpoints. */
 .film-card-poster{
     width: 100%;
-    max-width: 220px;
-    height: auto;
+    height: 100%;
     display: block;
-    margin: 0 auto;
+    object-fit: cover;
     transition: opacity 0.2s;
 }
 
@@ -193,6 +201,11 @@ h3{
 
 .film-card-poster-wrap{
     position: relative;
+    width: 100%;
+    max-width: 220px;
+    aspect-ratio: 2 / 3;
+    margin: 0 auto;
+    overflow: hidden;
 }
 
 /* Synopsis tooltip on poster hover -- mouse-only (real hover + fine
