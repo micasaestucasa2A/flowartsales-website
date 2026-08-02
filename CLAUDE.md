@@ -67,16 +67,17 @@ Identique partout, aucune variante :
 <script src="../partials/footer.js"></script>
 ```
 
-### Header — 4 variantes selon la page, via `data-variant`
+### Header — 5 variantes selon la page, via `data-variant`
 Le header n'était **pas** identique sur toutes les pages à l'origine ; ces différences ont été préservées :
 
 | variant | usage | comportement |
 |---|---|---|
-| `both` | about us, contact, toutes les fiches films | liens "distribution" + "production", texte dans `<p>` |
+| `both` | toutes les fiches films | liens "distribution" + "production" statiques, texte dans `<p>` |
+| `nav` | accueil, Catalogue/Line Up, Shorts/In Development, about us, contact | menus déroulants (Catalogue/Line Up, Shorts/In Development au survol desktop ou accordéon mobile), catégorie active surlignée en jaune via `data-active` |
 | `distrib` | les 3 pages de listing distribution | seul le lien "production" à gauche, colonne droite vide |
 | `prod` | la page listing production | seul le lien "distribution" à gauche, colonne droite vide |
 
-(`both_h1` existe encore dans `header.js`, alias vers `both`, mais plus aucune page ne l'utilise — voir "Anomalies historiques" ci-dessus.)
+(`both_h1` existe encore dans `header.js`, alias vers `both`, mais plus aucune page ne l'utilise — voir "Anomalies historiques" ci-dessus. About us et contact utilisaient `both` à l'origine -- passées à `nav` pour la cohérence avec le reste du site, sans `data-active` puisqu'elles n'appartiennent ni à distribution ni à production.)
 
 ```html
 <script src="../partials/header.js" data-variant="both"></script>
