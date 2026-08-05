@@ -48,7 +48,9 @@ et remplace le texte entre `<p>` et `</p>` par le texte réel des mentions léga
 
 ## Pour référence : comment marche le PDF "Line up"
 
-Le PDF affiché sur la page Line Up (`images/line-up-flow-art-sales.pdf`) fonctionne sur le même principe "plug and play" : si un jour il faut le remplacer par une nouvelle version, dépose le nouveau fichier dans le dossier `images` à la racine du projet en le renommant exactement `line-up-flow-art-sales.pdf` (copie-colle ce nom pour être sûr de ne pas te tromper), à la place de l'ancien. Le lien sur la page Line Up pointera automatiquement vers le nouveau fichier, rien d'autre à faire. Évite les fichiers de plus de 20-30 Mo pour que la consultation reste rapide pour les visiteurs.
+Le PDF affiché sur la page Line Up (`images/line-up-flow-art-sales.pdf`) fonctionne sur le même principe "plug and play" **pour un simple remplacement par une nouvelle version** : dépose le nouveau fichier dans le dossier `images` à la racine du projet en le renommant exactement `line-up-flow-art-sales.pdf` (copie-colle ce nom pour être sûr de ne pas te tromper), à la place de l'ancien. Le lien sur la page Line Up pointe déjà vers ce nom de fichier, donc rien d'autre à faire. Évite les fichiers de plus de 20-30 Mo pour que la consultation reste rapide pour les visiteurs.
+
+**Cas particulier :** si le PDF n'existe pas du tout (aucun fichier à cet emplacement) ou si tu le supprimes, le lien de téléchargement disparaît automatiquement de la page Line Up — mais seulement après avoir relancé la commande `python generate_listings.py` (voir `AJOUTER-UN-FILM.md`) dans un terminal, à la racine du projet. Autrement dit : remplacer un PDF existant par un autre = automatique ; faire apparaître ou disparaître complètement le lien (parce qu'il n'y avait pas de PDF avant, ou parce que tu viens de le supprimer) = il faut relancer cette commande une fois.
 
 ## Pour référence : comment marche les photos de l'équipe (About Us)
 

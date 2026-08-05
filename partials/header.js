@@ -57,9 +57,9 @@
       '</div>',
 
     // Full dropdown header: distribution/production are dropdowns
-    // (Catalogue/Line Up, Shorts/In development) instead of plain links.
+    // (Line Up/Catalog, Shorts/In development) instead of plain links.
     // Used on the home page and on the 4 destination pages themselves
-    // (catalogue/line-up/shorts/in-development) so the same two menus and
+    // (line-up/catalog/shorts/in-development) so the same two menus and
     // the same way of reaching every section are available everywhere,
     // not just from the home page -- see partials/responsive.css for
     // .hdp-dropdown/.flow-dropdown-menu, and flowToggleDropdown below.
@@ -74,8 +74,8 @@
       '            distribution\n' +
       '        </button>\n' +
       '        <div class="flow-dropdown-menu">\n' +
-      '            <a href="../page_distrib/page_distrib.html">Catalogue</a>\n' +
       '            <a href="../page_distrib/page_lineup.html">Line Up</a>\n' +
+      '            <a href="../page_distrib/page_distrib.html">Catalog</a>\n' +
       '        </div>\n' +
       '    </div>\n' +
       '    <div class="hdp" id="2">\n' +
@@ -133,8 +133,8 @@
     ],
     nav: [
       { label: 'distribution', children: [
-        { label: 'Catalogue', href: '../page_distrib/page_distrib.html' },
-        { label: 'Line Up', href: '../page_distrib/page_lineup.html' }
+        { label: 'Line Up', href: '../page_distrib/page_lineup.html' },
+        { label: 'Catalog', href: '../page_distrib/page_distrib.html' }
       ] },
       { label: 'production', children: [
         { label: 'Shorts', href: '../page_prod/page_prod.html' },

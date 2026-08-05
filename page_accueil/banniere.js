@@ -7,4 +7,4 @@
 // guillemets vides, comme ceci :
 //   window.FLOW_BANNER_TEXT = "";
 
-window.FLOW_BANNER_TEXT = "Le site fait peau neuve, bienvenue sur la nouvelle version !";
+window.FLOW_BANNER_TEXT = "New look, same Fløw.";

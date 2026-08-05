@@ -1,20 +1,21 @@
 # FLØW WEB
 
-## État de la session (2026-08-01) — à lire avant de reprendre
+## État de la session (2026-08-02) — à lire avant de reprendre
 
 **Tout ce qui suit est committé, rien en attente côté code :**
-- Header centralisé (`partials/header.js`) : variantes `both`/`distrib`/`prod` (liens statiques, pages about us/contact/fiches films) et `nav` (menus déroulants Distribution → Catalogue/Line Up, Production → Shorts/In Development, clic ou survol desktop, accordéon mobile, catégorie active surlignée en jaune). Recherche de films (icône loupe + panneau, filtre titre/réalisateur) injectée par ce même header sur toutes les pages, données dans `films_search_data.js` (généré par `generate_listings.py`, pas de `fetch()` pour rester compatible `file://`).
-- `films.json` + `generate_films.py` (fiches films individuelles) + `generate_listings.py` (listings Catalogue/Shorts + grille 4/2/1 colonnes) : source de vérité unique, 22 films actuellement. Supernova entièrement retiré. Voir `AJOUTER-UN-FILM.md` (racine) pour la marche à suivre non-technique (ajout/suppression d'un film, bannière d'accueil).
+- Header centralisé (`partials/header.js`) : variante `both` (liens statiques, fiches films) et `nav` (menus déroulants, accordéon mobile, catégorie active surlignée en jaune) — Distribution : Line Up puis Catalog (dans cet ordre) ; Production : Shorts puis In development. Recherche de films (icône loupe + panneau, filtre titre/réalisateur) injectée par ce même header sur toutes les pages, données dans `films_search_data.js` (généré par `generate_listings.py`, pas de `fetch()` pour rester compatible `file://`).
+- `films.json` + `generate_films.py` (fiches films individuelles) + `generate_listings.py` : source de vérité unique, 22 films actuellement. Chaque film a un champ `section` (`"Catalog"` / `"Line Up"` / `"Shorts"` / `"In Dev"`) qui dit sur quelle grille il apparaît — les 4 pages (Catalog paginé sur 3, Line Up/Shorts/In development sur 1 seule chacune) sont générées par le même mécanisme (`template_listing.html`). Line Up affiche en plus un lien PDF surligné en jaune, conditionnel : visible seulement si `images/line-up-flow-art-sales.pdf` existe au moment où `generate_listings.py` tourne. Voir `AJOUTER-UN-FILM.md` (racine) pour la marche à suivre non-technique (ajout/suppression/déplacement d'un film, bannière d'accueil).
 - Accueil, About Us, Contact : contenu réel en place (vrai teaser vidéo, bios Juliette/Floriane avec photos définitives, formulaire de contact fonctionnel avec validation). Les 3 pages tiennent dans un seul écran sans scroll de page (header/footer toujours visibles) sur desktop et mobile ; sur About Us et Contact, si le contenu ne rentre pas, c'est la zone de contenu qui scrolle en interne, pas la page (testé sur téléphone).
-- Bannière d'actualité de l'accueil : conditionnelle, pilotée par `page_accueil/banniere.js` (texte vide = bannière et son espace disparaissent entièrement).
-- Line Up : vrai PDF (compressé 266 Mo → 16 Mo), lien surligné en jaune `#F9E701`. Catalogue/Shorts : info-bulle synopsis au survol souris sur chaque affiche (désactivée sur tactile).
+- Bannière d'actualité de l'accueil : conditionnelle, pilotée par `page_accueil/banniere.js` (texte vide = bannière et son espace disparaissent entièrement). Texte actuel : "New look, same Fløw."
+- Catalog/Shorts (et Line Up/In Dev une fois peuplées) : info-bulle synopsis au survol souris sur chaque affiche (désactivée sur tactile).
 - `MEDIAS-A-COMPLETER.md` (racine) : ce qui reste en placeholder pour la cliente (bannière, mentions légales) et comment le remplacer, en langage non-technique.
 - Contrastes texte/motif décoratif vérifiés et corrigés sur les listings.
 
 **Connu, pas encore traité** :
-- "La Passante" apparaît 2 fois dans le listing Catalogue (2022 et 2023) — confirmé attendu par la cliente, pas un bug.
-- Mentions légales (page Contact) et bannière noire de l'accueil : texte définitif pas encore fourni par la cliente, voir `MEDIAS-A-COMPLETER.md`.
-- Aucun film `type: "production"` actuellement dans `films.json` — Shorts et une éventuelle fiche film production n'ont donc pas pu être vérifiés avec du contenu réel lors du dernier audit.
+- "La Passante" apparaît 2 fois dans le catalogue (2022 et 2023) — confirmé attendu par la cliente, pas un bug.
+- Mentions légales (page Contact) et bannière noire de l'accueil (l'image de fond, pas le texte) : pas encore fournies par la cliente, voir `MEDIAS-A-COMPLETER.md`.
+- Aucun film `type: "production"` actuellement dans `films.json` — Shorts/In Dev et une éventuelle fiche film production n'ont donc pas pu être vérifiés avec du contenu réel lors du dernier audit.
+- Line Up et In Dev sont vides pour l'instant (aucun film avec `section: "Line Up"` ou `"In Dev"`) — comportement volontaire, pas un bug.
 
 ---
 
@@ -25,8 +26,8 @@ Site statique (HTML/CSS/JS pur, aucun build tool) pour FLØW, société de produ
 ```
 /                           racine — styles globaux, films.json, scripts de generation
 ├── page_accueil/           accueil : teaser video, banniere d'actualite conditionnelle
-├── page_distrib/           catalogue distribution (paginé sur 3 pages) + Line Up (PDF)
-├── page_prod/               catalogue production (Shorts, In Development)
+├── page_distrib/           Catalog (grille, paginée sur 3 pages) + Line Up (grille + PDF conditionnel)
+├── page_prod/               Shorts (grille) + In development (grille)
 ├── page_infos/              "about us" (texte + bios Juliette/Floriane)
 ├── page_contact/            contact (formulaire mailto + réseaux sociaux)
 ├── pages_films/              fiches films individuelles (générées) + leur CSS dédié
@@ -39,13 +40,13 @@ Toutes les pages (sauf l'accueil) sont à **un niveau de profondeur** depuis la 
 ### Rôle des pages
 
 - **Accueil** : teaser vidéo, bannière d'actualité conditionnelle, liens vers Distribution/Production.
-- **Distribution / Production** : listing de films (affiche, titre, réalisateur, info-bulle synopsis au survol) qui renvoie vers la fiche film individuelle ; Line Up (PDF téléchargeable) et In Development (placeholder) à part.
+- **Distribution / Production** : 4 grilles de films (Catalog, Line Up, Shorts, In development — affiche, titre, réalisateur, info-bulle synopsis au survol) qui renvoient vers la fiche film individuelle, toutes générées depuis `films.json` selon le champ `section` de chaque film. Line Up affiche en plus, conditionnellement, un lien vers le PDF téléchargeable.
 - **Fiches films** (`pages_films/page_*.html`) : titre, réalisateur, image d'illustration, affiche, synopsis, bouton "Request Screening" (mailto). Les blocs "fiche technique PDF", "prix/sélections" et "trailer" existent en structure mais sont désactivés (commentés) sur la quasi-totalité des films — ne pas les réactiver sans consigne explicite.
 
 ### Anomalies historiques, désormais résolues
 
 Les deux anomalies suivantes étaient documentées ici avant la migration vers `films.json`/`generate_films.py` et ne s'appliquent plus (vérifié lors de l'audit du 2026-08-01) — laissé en note au cas où une régression réapparaîtrait :
-- ~~`page_purse.html` copie non liée de "Merguez & Olive"~~ : c'est maintenant la vraie fiche générée du film "La Pursé" (`slug: "purse"`), correctement liée depuis le Catalogue.
+- ~~`page_purse.html` copie non liée de "Merguez & Olive"~~ : c'est maintenant la vraie fiche générée du film "La Pursé" (`slug: "purse"`), correctement liée depuis Catalog.
 - ~~liens header dans un `<h1>` sur 3 fiches films (`both_h1`)~~ : ces 3 pages utilisent maintenant `data-variant="both"` comme les autres ; `header.js` alias encore `both_h1` vers `both` par sécurité mais plus aucune page ne s'en sert.
 
 ## Mélange Bootstrap 3 / Bootstrap 5 — voulu, ne pas unifier
@@ -67,17 +68,14 @@ Identique partout, aucune variante :
 <script src="../partials/footer.js"></script>
 ```
 
-### Header — 5 variantes selon la page, via `data-variant`
-Le header n'était **pas** identique sur toutes les pages à l'origine ; ces différences ont été préservées :
+### Header — 2 variantes réellement utilisées, via `data-variant`
 
 | variant | usage | comportement |
 |---|---|---|
 | `both` | toutes les fiches films | liens "distribution" + "production" statiques, texte dans `<p>` |
-| `nav` | accueil, Catalogue/Line Up, Shorts/In Development, about us, contact | menus déroulants (Catalogue/Line Up, Shorts/In Development au survol desktop ou accordéon mobile), catégorie active surlignée en jaune via `data-active` |
-| `distrib` | les 3 pages de listing distribution | seul le lien "production" à gauche, colonne droite vide |
-| `prod` | la page listing production | seul le lien "distribution" à gauche, colonne droite vide |
+| `nav` | accueil, les 4 grilles (Catalog/Line Up/Shorts/In development), about us, contact | menus déroulants (Distribution : Line Up puis Catalog ; Production : Shorts puis In development), au survol desktop ou accordéon mobile, catégorie active surlignée en jaune via `data-active` |
 
-(`both_h1` existe encore dans `header.js`, alias vers `both`, mais plus aucune page ne l'utilise — voir "Anomalies historiques" ci-dessus. About us et contact utilisaient `both` à l'origine -- passées à `nav` pour la cohérence avec le reste du site, sans `data-active` puisqu'elles n'appartiennent ni à distribution ni à production.)
+`header.js` définit aussi `both_h1`, `distrib` et `prod`, mais **plus aucune page ne s'en sert** (vérifié par grep) — laissés en place par sécurité/rétrocompatibilité, pas à réactiver sans consigne explicite. `both_h1` était un alias vers `both` pour 3 fiches films ; `distrib`/`prod` affichaient un seul lien statique + colonne vide, utilisés par les listings avant leur passage à `nav`.
 
 ```html
 <script src="../partials/header.js" data-variant="both"></script>
@@ -85,7 +83,7 @@ Le header n'était **pas** identique sur toutes les pages à l'origine ; ces dif
 
 L'accueil garde son propre header inline (logo seul, structure différente) — il n'était pas dupliqué, donc non concerné par la centralisation.
 
-**Pour toute nouvelle page** : reprendre l'un de ces 4 include selon la position de la page dans le site, plutôt que recopier le HTML du header/footer.
+**Pour toute nouvelle page** : reprendre `both` ou `nav` selon la position de la page dans le site, plutôt que recopier le HTML du header/footer.
 
 ## Charte graphique — à respecter strictement
 

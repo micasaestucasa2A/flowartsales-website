@@ -1,6 +1,6 @@
 # Ajouter ou supprimer un film / changer la bannière
 
-Ce guide explique comment gérer soi-même le contenu du site, sans avoir besoin de savoir coder. Tout part d'un seul fichier, **`films.json`**, à la racine du projet : c'est la liste de tous les films du site. Le site (fiches films, catalogue, recherche) est ensuite généré automatiquement à partir de ce fichier.
+Ce guide explique comment gérer soi-même le contenu du site, sans avoir besoin de savoir coder. Tout part d'un seul fichier, **`films.json`**, à la racine du projet : c'est la liste de tous les films du site. Le site (fiches films, les 4 grilles Catalog/Line Up/Shorts/In development, recherche) est ensuite généré automatiquement à partir de ce fichier.
 
 Pour toutes les étapes ci-dessous, tu auras besoin :
 - d'un éditeur de texte simple (le Bloc-notes Windows fonctionne, mais [Notepad++](https://notepad-plus-plus.org/) ou [VS Code](https://code.visualstudio.com/) affichent le texte en couleur et évitent des erreurs — recommandé) ;
@@ -29,6 +29,7 @@ Colle ce bloc juste après le dernier film existant (n'oublie pas d'ajouter une 
 ```json
   {
     "id": 23,
+    "section": "Catalog",
     "titre": "Mon Titre",
     "realisateur": "Prénom Nom",
     "poster_image": "images/montitre/montitre_affiche.jpg",
@@ -54,12 +55,24 @@ Colle ce bloc juste après le dernier film existant (n'oublie pas d'ajouter une 
 | Champ | Ce que c'est |
 |---|---|
 | `id` | Un numéro pas encore utilisé par un autre film (prends le plus grand numéro existant + 1 — actuellement le plus grand est 22, donc utilise 23) |
+| `section` | La page où le film doit apparaître — voir juste en dessous comment choisir |
 | `titre` | Le titre du film, tel qu'il doit s'afficher |
 | `realisateur` et `director` | Le nom du/de la réalisateur(-ice) — remplis les deux avec la même valeur |
 | `poster_image` | Le chemin exact vers l'affiche déposée à l'étape 1 |
 | `illustration_image` | Le chemin exact vers la photo d'illustration déposée à l'étape 1 |
 | `resume` | Le synopsis (texte du site en anglais) |
 | `slug` | Une version courte du titre, en minuscules, sans espaces ni accents (sert à nommer la page du film, ex. `montitre` → `page_montitre.html`) |
+
+**Comment choisir la `section`** — c'est exactement l'une de ces 4 valeurs (recopie-la bien telle quelle, avec les majuscules) :
+
+| Valeur de `section` | Le film apparaît sur... |
+|---|---|
+| `"Catalog"` | Distribution → Catalog (la grille principale des films distribués) |
+| `"Line Up"` | Distribution → Line Up |
+| `"Shorts"` | Production → Shorts (la grille principale des films produits) |
+| `"In Dev"` | Production → In development |
+
+Un film "distribution" (les cas les plus courants) va dans `"Catalog"` ou `"Line Up"` ; un film "production" va dans `"Shorts"` ou `"In Dev"`. Dans le doute, utilise `"Catalog"` ou `"Shorts"` — c'est là que vont la plupart des films.
 
 **Champs facultatifs** (laisse-les tels quels — `""`, `null` ou `[]` — si tu n'as pas l'info ; ils n'apparaîtront simplement pas sur la fiche du film) : `production`, `cast`, `genre`, `duration` (ex. `"20 min"`), `language`, `year` (ex. `2026`, sans guillemets), `awards` (une liste de textes, ex. `["Prix du jury - Festival X"]`), `technical_pdf`.
 
@@ -82,11 +95,11 @@ python generate_films.py
 python generate_listings.py
 ```
 
-La première crée la fiche du nouveau film (`pages_films/page_montitre.html`). La seconde met à jour le catalogue (grille d'affiches) et la recherche du site pour qu'il y apparaisse. **Les deux sont nécessaires** — la première seule ne suffit pas, le film resterait invisible dans le catalogue et la recherche.
+La première crée la fiche du nouveau film (`pages_films/page_montitre.html`). La seconde met à jour les 4 grilles (Catalog, Line Up, Shorts, In development) et la recherche du site pour qu'il y apparaisse. **Les deux sont nécessaires** — la première seule ne suffit pas, le film resterait invisible dans les grilles et la recherche.
 
 ### Étape 5 — vérifie
 
-Ouvre le site (localement ou en ligne une fois déployé) et vérifie que le film apparaît bien dans le catalogue, que sa fiche s'affiche correctement, et que la recherche le trouve.
+Ouvre le site (localement ou en ligne une fois déployé) et vérifie que le film apparaît bien sur la page correspondant à la `section` choisie, que sa fiche s'affiche correctement, et que la recherche le trouve.
 
 ---
 
@@ -99,7 +112,13 @@ Ouvre le site (localement ou en ligne une fois déployé) et vérifie que le fil
 
 ---
 
-## 3. Changer (ou vider) la bannière d'actualité de l'accueil
+## 3. Déplacer un film d'une page à l'autre (ex. de Line Up vers Catalog)
+
+Ouvre `films.json`, trouve le film concerné, change la valeur de son champ `section` (voir le tableau de l'étape 1) puis relance les deux commandes de l'étape 4 ci-dessus. Rien d'autre à faire — le film disparaît de son ancienne page et apparaît sur la nouvelle.
+
+---
+
+## 4. Changer (ou vider) la bannière d'actualité de l'accueil
 
 La bannière noire tout en haut de la page d'accueil est pilotée par un seul fichier : **`page_accueil/banniere.js`**.
 
@@ -116,7 +135,7 @@ La bannière noire tout en haut de la page d'accueil est pilotée par un seul fi
 
 ---
 
-## 4. À savoir : limite du formulaire de contact
+## 5. À savoir : limite du formulaire de contact
 
 Le formulaire de la page Contact n'envoie pas le message lui-même : le site étant "statique" (sans serveur derrière), il ouvre simplement le logiciel de messagerie du visiteur (Outlook, Mail, Gmail installé en application, etc.) avec un email déjà pré-rempli, que le visiteur n'a plus qu'à envoyer.
 

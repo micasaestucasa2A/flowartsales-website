@@ -78,6 +78,28 @@ h3{
     border-radius: 8px;
 }
 
+/* Same issue as .presentation_distrib_prod h3 just above, same fix:
+   measured directly (canvas pixel sampling against the real
+   images/background.png, at the text's actual glyph position via
+   Range.getClientRects()) that the Line Up PDF intro sentence sits
+   partly on the blue part of the decorative blob at 375px wide --
+   rgb(6,48,132) text on an rgb(6,48,132) patch for the first ~40% of
+   the sentence, 1:1 contrast (invisible), the rest lands on the
+   yellow part and was fine. The "contact us" link right above it
+   happens to land entirely on yellow at this page's current height
+   and isn't touched here -- if that ever shifts (e.g. once Line Up
+   has films and the page gets taller), it would need the same
+   treatment, verified the same way. */
+.presentation_distrib_prod p.pdf-intro{
+    display: block;
+    width: fit-content;
+    max-width: 90%;
+    margin: 0 auto;
+    background-color: #ffffff;
+    padding: 8px 20px;
+    border-radius: 8px;
+}
+
 /*NAVIGATION*/
 .navigation{
     margin: 0 auto;

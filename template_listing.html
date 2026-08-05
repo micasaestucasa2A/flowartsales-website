@@ -46,6 +46,10 @@
 {% if show_contact_link %}
                 <p><a href="../page_infos/page_infos.html">contact us</a></p>
 {% endif %}
+{% if pdf %}
+                <p class="pdf-intro">You can also download the full line-up as a PDF:</p>
+                <p><a href="{{ pdf.href }}" target="_blank" rel="noopener" class="lineup-highlight">{{ pdf.label }}</a></p>
+{% endif %}
         </div>
         <br>
 {% if pagination %}

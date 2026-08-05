@@ -1,6 +1,7 @@
 [
   {
     "id": 1,
+    "section": "Catalog",
     "titre": "Alpa",
     "realisateur": "Paolo Mattei",
     "poster_image": "images/alpa/alpa_affiche.jpg",
@@ -21,6 +22,7 @@
   },
   {
     "id": 2,
+    "section": "Catalog",
     "titre": "Better Than Earth",
     "realisateur": "Sherif El Bendary",
     "poster_image": "images/betterThanEarth/betterTEarth_affiche.png",
@@ -41,6 +43,7 @@
   },
   {
     "id": 3,
+    "section": "Catalog",
     "titre": "Cold Hand Jesus",
     "realisateur": "Olivier Lambert",
     "poster_image": "images/Jesus/jesus_affiche.jpg",
@@ -61,6 +64,7 @@
   },
   {
     "id": 4,
+    "section": "Catalog",
     "titre": "Contadores",
     "realisateur": "Irati Gorostidi Agirretxe",
     "poster_image": "images/contadores/contadores_affiche.jpg",
@@ -81,6 +85,7 @@
   },
   {
     "id": 5,
+    "section": "Catalog",
     "titre": "Echoes from the Lake",
     "realisateur": "Arnaud Khayadjanian",
     "poster_image": "images/echodulac/echodulac_affiche.png",
@@ -101,6 +106,7 @@
   },
   {
     "id": 6,
+    "section": "Catalog",
     "titre": "Impatient",
     "realisateur": "Quentin Delcourt",
     "poster_image": "images/impatientes/impatientes_affiche.png",
@@ -121,6 +127,7 @@
   },
   {
     "id": 7,
+    "section": "Catalog",
     "titre": "Kiddo",
     "realisateur": "Michalis Kimonas",
     "poster_image": "images/kiddo/kiddo_affiche.png",
@@ -141,6 +148,7 @@
   },
   {
     "id": 8,
+    "section": "Catalog",
     "titre": "La Pursé",
     "realisateur": "Gabriel Nóbrega & Lucas René",
     "poster_image": "images/purse/purse_affiche.jpg",
@@ -161,6 +169,7 @@
   },
   {
     "id": 9,
+    "section": "Catalog",
     "titre": "Lonely People Envy Lonely People",
     "realisateur": "Melchior Leroux",
     "poster_image": "images/lonelyPeople/LPELP_Affiche.png",
@@ -181,6 +190,7 @@
   },
   {
     "id": 10,
+    "section": "Catalog",
     "titre": "Loulou",
     "realisateur": "Raphaël Thet",
     "poster_image": "images/loulou/loulou_affiche.jpg",
@@ -201,6 +211,7 @@
   },
   {
     "id": 11,
+    "section": "Catalog",
     "titre": "Merguez & Olive",
     "realisateur": "Hugo Massa",
     "poster_image": "images/merguez/merguez_affiche.jpeg",
@@ -221,6 +232,7 @@
   },
   {
     "id": 12,
+    "section": "Catalog",
     "titre": "Mes Racines d'Amour",
     "realisateur": "Juliette MARRECAU",
     "poster_image": "images/Racines/Affiche_textemarron.jpg",
@@ -241,6 +253,7 @@
   },
   {
     "id": 13,
+    "section": "Catalog",
     "titre": "Pains de Miel",
     "realisateur": "Océane Combeau",
     "poster_image": "images/painsDeMiel/240414_PDM_affiche_page-0001.jpg",
@@ -261,6 +274,7 @@
   },
   {
     "id": 14,
+    "section": "Catalog",
     "titre": "Rumia",
     "realisateur": "Anthony Vazquez",
     "poster_image": "images/rumia/rumia_affiche.jpg",
@@ -281,6 +295,7 @@
   },
   {
     "id": 15,
+    "section": "Catalog",
     "titre": "Sad Diva Lands On The Moon",
     "realisateur": "Moe Myat May Zarchi",
     "poster_image": "images/sadDiva/sadDiva_poster.jpg",
@@ -301,6 +316,7 @@
   },
   {
     "id": 16,
+    "section": "Catalog",
     "titre": "Snow In September",
     "realisateur": "Lkhagvadulam Purev-Ochir",
     "poster_image": "images/snow/snow_in_september_affiche.jpg",
@@ -321,6 +337,7 @@
   },
   {
     "id": 17,
+    "section": "Catalog",
     "titre": "Sol Béni",
     "realisateur": "Maky Margaridis & Tristan Feres",
     "poster_image": "images/SolBeni/solbeni_affiche.jpg",
@@ -341,6 +358,7 @@
   },
   {
     "id": 18,
+    "section": "Catalog",
     "titre": "The Passerby",
     "realisateur": "Hannah Letaïf",
     "poster_image": "images/laPassante/passante_affiche.jpg",
@@ -361,6 +379,7 @@
   },
   {
     "id": 19,
+    "section": "Catalog",
     "titre": "The Song of Oysters",
     "realisateur": "Sébastien Perret",
     "poster_image": "images/lesHuitres/lesHuitres_affiche.png",
@@ -381,6 +400,7 @@
   },
   {
     "id": 20,
+    "section": "Catalog",
     "titre": "Underdog",
     "realisateur": "David Arslanian",
     "poster_image": "images/charbon/charbon-affiche.jpg",
@@ -401,6 +421,7 @@
   },
   {
     "id": 21,
+    "section": "Catalog",
     "titre": "Weight of Light",
     "realisateur": "Anna Hints",
     "poster_image": "images/wol/Weight-of-Light.jpg",
@@ -421,6 +442,7 @@
   },
   {
     "id": 22,
+    "section": "Catalog",
     "titre": "Les Eveillées",
     "realisateur": "Nina Bouchaud-Cheval",
     "poster_image": "images/lesEveillees/les-eveillees_affiche.jpg",
